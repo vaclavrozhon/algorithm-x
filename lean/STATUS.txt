@@ -1,0 +1,21 @@
+Algorithm X Lean formalization -- COMPLETE FOR THE EXACT EXPONENTIAL BASE
+
+AlgorithmX.knuth_algorithm_x proves, without mathematical hypotheses,
+  lim (matrixT(n))^(1/n) = 7^(1/8).
+Here matrixT is the actual maximum number of calls in complete Algorithm X
+search trees on finite matrices with n distinct rows and distinct columns,
+including an unused empty row and arbitrary adaptive minimum-column ties.
+
+Verified bounds, for every n:
+  7^floor(n/8) <= matrixT(n) <= (n+1)^3 * (7^(1/8))^n.
+The same bounds and limit hold for the nonempty-row convention T.
+
+Lean 4.30.0 / mathlib v4.30.0:
+- Complete lake build: exit 0.
+- Final statement and axiom audit: exit 0.
+- Seven principal final statements use only propext, Classical.choice,
+  Quot.sound. No sorryAx, custom axioms, or unsafe proof evaluators.
+
+Scope: The stronger Theta(alpha^n) assertion in the earlier exploratory
+manuscript is not formally established here; the exact exponential base is.
+See README.txt and the packaged verification records for reproduction.

@@ -1,0 +1,249 @@
+\section{Regular paths and their boundaries}\label{sec:paths}
+The phase discounts are most useful when several small constraints
+are created together. We now group the singleton and two-item options
+into whole paths before estimating their contribution.
+
+\begin{definition}\label{def:regular}
+An item is \emph{regular} if it has degree three, its singleton is an
+option, and its other two options are two-item sets. Form a graph on
+the regular items, with an edge for each option joining two of them.
+This graph retains isolated vertices. Every component is a path or
+a cycle, because each vertex has at most two neighbors in this graph.
+\end{definition}
+
+For a path component, its two remaining incident options lead to
+outside \emph{boundary items}; see Figure~\ref{fig:path}. An outside
+item of degree three is irregular, since otherwise it would belong
+to the component. Other boundaries have degree at least four.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},x=1.45cm]
+ \node[draw,rectangle,inner sep=5pt] (u) at (0,0) {$u$};
+ \node[draw,circle,inner sep=3pt] (x1) at (1,0) {$x_1$};
+ \node[draw,circle,inner sep=3pt] (x2) at (2,0) {$x_2$};
+ \node (dots) at (3,0) {$\cdots$};
+ \node[draw,circle,inner sep=3pt] (xr) at (4,0) {$x_r$};
+ \node[draw,rectangle,inner sep=5pt] (z) at (5,0) {$z$};
+ \draw (u)--(x1)--(x2)--(dots)--(xr)--(z);
+ \node[align=center] at (2.5,-.8)
+   {a singleton option at each $x_i$};
+\end{tikzpicture}
+\caption{A regular path as in Definition~\ref{def:regular}. Circles
+are regular items and squares are its boundary items. Edges are
+two-item options. The boundary items can meet arbitrary other options,
+and may even coincide.}
+\label{fig:path}
+\end{figure}
+
+\begin{proposition}\label{prop:regular}
+If the minimum degree is three and $x$ is regular, then
+$\Psi_x(I)\le\rho$, unless its regular component is a cycle of
+length four. In that exceptional case $\Psi_x(I)=1$.
+\end{proposition}
+
+\begin{proof}
+Let $Q$ be the path or cycle component containing $x$. Every nonfailed
+frontier of the root phase has covered all items of $Q$. Once $x$ is
+covered, each remaining segment has an endpoint whose incident option
+was removed. That endpoint has degree at most two. Covering it passes
+this property to the next item. An unprocessed segment therefore
+prevents the low-degree phase from stopping. No outside option contains
+a regular item except its specified singleton or two-item options.
+
+Classify a frontier by the selected options $C$ touching $Q$. These
+are a disjoint cover of $Q$, and include its unique selected root row.
+Since $C$ already covers $Q$, no additional selected row can touch
+$Q$; thus containing $C$ specifies exactly this class.
+Lemma~\ref{lem:conditioning} bounds their contribution by
+$\al^{-\dd(C)}\ph(I|C)$. We can therefore enumerate all path or cycle
+patterns first and estimate the resulting outside phases, whatever
+order the actual algorithm used.
+
+Let $F_0=0,F_1=1$ and $F_{j+2}=F_{j+1}+F_j$ be the Fibonacci
+numbers. A path on $j$ vertices has $F_{j+1}$ matchings: condition on
+whether its first edge is used. A cycle on $\ell\ge3$ vertices has
+$L_\ell=F_{\ell-1}+F_{\ell+1}$ matchings, by the same conditioning.
+Singletons complete each matching uniquely.
+
+If $Q$ is a cycle, its $2\ell$ rows are the only options meeting its
+items. The outside state is unchanged: it is either a success or
+has minimum degree at least three. The phase therefore enumerates all matchings of $Q$
+and stops at the same outside state for each of them. Its sum is
+exactly $L_\ell\al^{-2\ell}$. These values satisfy the
+recurrence with coefficients $\al^{-2},\al^{-4}$; the initial values
+are $4\al^{-6}<\rho$ and $7\al^{-8}=1$. The next two values,
+$11\al^{-10}$ and $18\al^{-12}$, are both below $\rho$.
+Since $H<1$, all values from length five onward are at most $\rho$.
+
+Suppose $Q$ is a path with $r\ge1$ items and boundaries $u,z$.
+It has $r$ singleton and $r+1$ two-item options, a total of $2r+1$
+rows. Every internal cover deletes all these rows. The numbers of
+patterns covering neither boundary, only $u$, only $z$, or both are
+respectively
+\begin{equation}\label{eq:path-patterns}
+ F_{r+1},\quad F_r,\quad F_r,\quad F_{r-1}.
+\end{equation}
+For $r=1$ the last count is zero, as it should be.
+Boundary coverage here refers to the prescribed rows $C$; subsequent
+outside-phase choices may still cover the other boundary items.
+
+For distinct boundaries put
+$p=\deg(u)-1$, $q=\deg(z)-1$, and let $h$ be the number of common
+outside rows. Covering only $u$ deletes its $p$ outside rows and
+leaves $z$ with $q-h$ rows. Covering both deletes $p+q-h$ outside
+rows. A remaining degree zero fails; degree one forces an extra row;
+degree two gives the discount $c$. Notice that overlap is not free:
+fewer deletions in the both-boundary case can force or kill the
+one-boundary cases.
+
+Table~\ref{tab:boundaries} gives coefficients such that the total
+contribution is at most
+\begin{equation}\label{eq:path-functional}
+ S_r=\al^{-2r-1}
+     \bigl(\lambda_0F_{r+1}+\lambda_1F_r+\lambda_2F_{r-1}\bigr).
+\end{equation}
+Here boundary type $3$ means an irregular degree-three item, and
+$4+$ means degree at least four.
+The first row bounds the one-boundary and both-boundary terms
+jointly, using~\eqref{eq:hh}; its last entry is used in that joint
+functional bound.
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\toprule
+Boundaries & $\lambda_0$ & $\lambda_1$ & $\lambda_2$\\
+\midrule
+$4+,4+$       & $1$ & $2\al^{-3}$ & $\al^{-5}$\\
+$3,4+;\ h=0$ & $c$ & $\al^{-2}+c\al^{-3}$ & $\al^{-5}$\\
+$3,4+;\ h=1$ & $c$ & $c\al^{-2}+\al^{-4}$ & $\al^{-4}$\\
+$3,4+;\ h=2$ & $c$ & $\al^{-2}$ & $\al^{-3}$\\
+$3,3;\ h=0$  & $cE$ & $2c\al^{-2}$ & $\al^{-4}$\\
+$3,3;\ h=1$  & $b$ & $2\al^{-3}$ & $\al^{-3}$\\
+$3,3;\ h=2$  & $c$ & $0$ & $\al^{-2}$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients giving the functional upper bound
+\eqref{eq:path-functional} for a regular path.
+Constants are defined in~\eqref{eq:constants}; $h$ is the number
+of common outside options at the two boundaries.}
+\label{tab:boundaries}
+\end{table}
+
+We justify every row, including possible column identifications.
+
+\paragraph{Two boundaries of degree at least four.}
+Here $p,q\ge3$. Let $f(0)=0$, $f(1)=\al^{-1}$, and $f(t)=1$ for
+$t\ge2$. The one-boundary coefficients are at most
+$U=\al^{-p}f(q-h)$ and $V=\al^{-q}f(p-h)$; the both coefficient is
+$W=\al^{-p-q+h}$. For $0\le t\le1$,
+\begin{equation}\label{eq:hh}
+ U+V+tW\le2\al^{-3}+t\al^{-5}.
+\end{equation}
+It suffices to check $t=0,1$. The first is immediate. For $t=1$,
+$h\le1$ is termwise bounded. If $h\ge2$ and $p-h,q-h\ge2$, the sum
+is at most $2\al^{-4}+\al^{-6}$. If one difference is one and the
+other is at least two, it is at most
+$\al^{-h-1}+2\al^{-h-3}$. If both differences are one, it is
+$3\al^{-h-2}\le3\al^{-4}\le2\al^{-3}+\al^{-5}$, since
+$(2\al-1)(\al-1)>0$. If one difference is zero, the other
+one-boundary coefficient vanishes, leaving at most
+$\al^{-3}$, $2\al^{-4}$, or $\al^{-3}+\al^{-5}$.
+This proves~\eqref{eq:hh}. Apply it with $t=F_{r-1}/F_r$.
+
+\paragraph{One degree-three boundary, no overlap.}
+The neither-boundary state has degree two at $u$, so its capacity is
+at most $c$.
+Covering $u$ costs two rows, covering $z$ costs at least three and
+leaves $u$ of degree two, and covering both costs at least five. This gives
+the second row of the table.
+
+\paragraph{One degree-three boundary, positive overlap.}
+The neither-boundary state again has degree two at $u$, giving $c$.
+For $h=1$ and $\deg(z)=4$, covering $u$ leaves $z$ of degree two;
+covering $z$ leaves $u$ forced and costs at least four outside rows;
+both cost four. For $\deg(z)\ge5$, the one-boundary sum is at most
+$\al^{-2}+\al^{-5}\le c\al^{-2}+\al^{-4}$, using
+$\al^3\le\al+1$, and both cost at least five. Thus the same table
+row dominates. For $h=2$, covering $z$ alone fails, covering $u$
+costs at least two, and both cost at least three. This gives the next
+two rows.
+
+\paragraph{Two degree-three boundaries, no overlap.}
+The neither-boundary state has exactly two disjoint pair components.
+All other columns retain their distinct supports of degree at least
+three, so every column remains distinct after the path is removed.
+A boundary without a singleton gives two nonsingleton rows, whose
+sorted intersection counts are at least $(3,4)$.
+
+If a boundary has a singleton, its other remaining row has at least
+three items, since that boundary was irregular. Two of its additional
+items have distinct supports, each of degree at least three and
+avoiding the singleton row. Together they therefore meet at least
+three rows outside this pair, giving intersection count at least five.
+
+Whichever pair is actually chosen, the other column stays uncovered,
+so every nonfailed child has discount $c$. The two possibilities give
+at most $c(\al^{-3}+\al^{-4})$ and $cE$, respectively. The latter is
+larger, since
+$E-\al^{-3}-\al^{-4}=\al^{-5}(\al-1)^2(\al+1)>0$.
+This proves $\lambda_0=cE$. Covering one boundary costs two and
+leaves the other at degree two; both cost four.
+
+\paragraph{Two degree-three boundaries, positive overlap.}
+For $h=1$, the neither-boundary $H_2$ component has three rows and
+admits the strict bound $b$. To see this, denote the two private
+rows by $U,V$ and their common row by $B$, so the two boundary
+supports are $\{U,B\}$ and $\{B,V\}$. If these rows were precisely
+$\{u\},\{z\},\{u,z\}$, both original boundaries would have been
+regular and joined the path, a contradiction. Thus some other item
+$w$ occurs in these three rows. Every such item retains degree at
+least three: no removed path row contained it. Its column therefore
+cannot coalesce with either degree-two boundary column.
+
+Propagation through this component has at most two nonfailed
+continuations: selecting $B$, or selecting $U,V$. Both delete the
+three component rows. If $w$ has no row outside the component, its
+degree forces it to occur in all three, and the $U,V$ continuation
+fails. Otherwise at least one continuation selects a row containing
+$w$ and therefore deletes an additional outside row, or fails.
+The total contribution is at most
+$\al^{-3}+\al^{-4}=b$.
+
+Covering only one boundary leaves the other forced, so
+costs at least three outside rows. Both also cost three.
+For $h=2$, the two boundary columns coalesce into one pair component,
+giving $c$; one-boundary cases fail, and both cost two. This finishes
+Table~\ref{tab:boundaries}.
+
+\paragraph{Coincident boundaries.}
+Distinctness of the options implies $r\ge2$. If the common
+boundary has degree at least four, its bound is
+\begin{equation}\label{eq:loop-high}
+ \al^{-2r-1}\bigl(F_{r+1}+2\al^{-2}F_r\bigr).
+\end{equation}
+Indeed, not covering it has discount at most one, and covering it
+at one end removes at least two outside rows.
+If its degree is three, it has one outside row $B$, which is not its
+singleton, or the boundary itself would be regular. When no path
+edge covers it, $B$ is forced. One of its other items has unchanged
+degree at least three, so this forced selection deletes at least
+three outside rows in total. When a path edge covers the boundary,
+it deletes $B$, at cost one. The bound is therefore
+\begin{equation}\label{eq:loop-low}
+ \al^{-2r-1}\bigl(\al^{-3}F_{r+1}+2\al^{-1}F_r\bigr).
+\end{equation}
+
+\paragraph{All path lengths.}
+Every sequence in~\eqref{eq:path-functional},
+\eqref{eq:loop-high}, and~\eqref{eq:loop-low} satisfies
+\[
+ S_{r+2}=\al^{-2}S_{r+1}+\al^{-4}S_r.
+\]
+The initial values for $r=1,2$ in the distinct-boundary cases, and
+$r=2,3$ in the coincident-boundary cases, are all below $\rho$. Exact
+rational upper bounds are listed in Section~\ref{sec:certificates}.
+Since $H<1$, all later values are also at most $\rho$. Summing the
+conditioned path patterns proves the proposition.
+\end{proof}

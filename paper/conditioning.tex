@@ -1,0 +1,117 @@
+\section{Prescribing some of a phase's choices}\label{sec:conditioning}
+We next compare the actual phase with one in which some selected rows
+are prescribed in advance. The prescribed rows need not be selected
+consecutively in the original search.
+
+For example, take the three options $R=\{a\}$, $S=\{a,b\}$,
+and $T=\{b\}$, and let the original phase pivot first at $a$.
+The frontier path that selects $T$ selects $R$ and then $T$, with weight
+$\al^{-3}$. Prescribing $T$ first deletes $S,T$ and leaves $R$
+forced. The same frontier is now reached in the opposite order,
+and its weight is still $\al^{-2}\al^{-1}=\al^{-3}$.
+The next lemma extends this comparison to arbitrary phases and
+prescribed disjoint choices.
+
+\begin{lemma}[Conditioning]\label{lem:conditioning}
+Fix any tree produced by an adaptive tie strategy for a low-degree
+phase starting at $I$,
+and fix a selection set $C$ of initially available rows. For a
+nonfailed frontier node $\ell$, let $S_\ell$ be the set of rows selected
+along its path. Then
+\begin{equation}\label{eq:conditioning}
+ \sum_{\ell:\,C\subseteq S_\ell}
+       \al^{\cnt(I|S_\ell)-\cnt(I)}
+ \ \le\ \al^{-\dd_I(C)}\ph(I|C).
+\end{equation}
+The sum counts frontier nodes with their tree multiplicity.
+\end{lemma}
+
+\begin{proof}
+It is convenient to remove the normalization at the root. Define
+\[
+ \widehat\Phi(J)=\al^{\cnt(J)}\ph(J).
+\]
+Thus $\widehat\Phi(J)$ is the largest sum of absolute weights
+$\al^{\cnt(K)}$ over nonfailed frontier states $K$ of a phase
+starting at $J$. For the fixed original tree $\mathcal T$, write
+$w_{\mathcal T}(C)$ for the analogous sum restricted to frontiers
+whose selected-row set contains $C$. The desired inequality is
+exactly
+\begin{equation}\label{eq:conditioning-absolute}
+ w_{\mathcal T}(C)\le\widehat\Phi(G),\qquad G=I|C.
+\end{equation}
+We prove this by strong induction on $\cnt(I)+\cnt(G)$. The same
+notation for a subtree uses its own root as the starting state;
+absolute frontier weights do not change.
+
+If the original tree is an immediate stop, the claim is immediate:
+its restricted sum is zero, except when the root is nonfailed and
+$C=\varnothing$, in which case both sides are $\al^{\cnt(I)}$.
+We may therefore assume that its root chooses an item $x$ of degree
+one or two.
+
+Call the frontiers counted by $w_{\mathcal T}(C)$ \emph{candidates}.
+For a candidate $\ell$, every row of $S_\ell\setminus C$ is
+available in $G$, since the selected rows are pairwise disjoint.
+If $G$ has an empty column, there are no candidates and the claim
+holds. Otherwise, if $G$ has a degree-one item with available
+row $B$, then $B$ is disjoint from all rows of $C$, and every candidate must
+select $B$: otherwise that item would
+remain uncovered with degree at most one at the candidate frontier.
+Consequently
+\[
+ w_{\mathcal T}(C)=w_{\mathcal T}(C\cup\{B\})
+ \le\widehat\Phi(G|\{B\})\le\widehat\Phi(G).
+\]
+The first inequality is inductive, since the second state has fewer
+rows while $I$ is unchanged. The second follows by choosing this
+forced item first in $G$, a legal minimum choice. This handles all
+states $G$ of minimum degree zero or one.
+
+If a prescribed row $B\in C$ contains $x$, it is unique because
+$C$ is disjoint. Every candidate must take that original root
+branch. Let $\mathcal T_B$ be its subtree, rooted at $I|\{B\}$.
+Then
+\[
+ w_{\mathcal T}(C)
+ =w_{\mathcal T_B}(C\setminus\{B\})
+ \le\widehat\Phi\bigl((I|\{B\})|(C\setminus\{B\})\bigr)
+ =\widehat\Phi(G).
+\]
+Here the original state has fewer rows and the prescribed final
+state is still $G$, so the induction parameter decreases.
+
+Finally, suppose $C$ does not cover $x$. Its degree in $G$ is at
+most two. The previous cases excluded degrees zero and one, hence
+$x$ has degree two in $G$ and is a legal minimum pivot there.
+Original root branches whose option intersects a prescribed row contain no
+candidate. For every surviving row $A\in\supp_G(x)$, the induction
+hypothesis in the corresponding original subtree gives
+\[
+ w_{\mathcal T_A}(C)
+ \le\widehat\Phi\bigl((I|\{A\})|C\bigr)
+ =\widehat\Phi(G|\{A\}).
+\]
+Both states in the induction parameter have fewer rows. Summing
+the actual original subtrees, and then choosing $x$ first in $G$
+and optimizing the phases in its children, gives
+\[
+ w_{\mathcal T}(C)
+ \le\sum_{A\in\supp_G(x)}\widehat\Phi(G|\{A\})
+ \le\widehat\Phi(G).
+\]
+All sums retain the original frontier multiplicities. Finally,
+multiplying~\eqref{eq:conditioning-absolute} by $\al^{-\cnt(I)}$
+gives~\eqref{eq:conditioning}, since
+$\cnt(G)-\cnt(I)=-\dd_I(C)$.
+\end{proof}
+
+The use of degrees at most two is essential in this argument. After
+restriction and forced propagation, every surviving original pivot
+that is not already covered has degree two and is a legal minimum pivot. This need not hold
+for a pivot of larger degree.
+
+We will apply the lemma after one fixed degree-three root choice.
+Each prescribed selection set contains that root row. Apply the lemma
+to the remaining phase; the initial root deletion and the later
+prescribed deletions add up to $\dd_I(C)$.

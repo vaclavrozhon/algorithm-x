@@ -1,0 +1,4 @@
+Checked at 2026-11-17T21:28:33.289617+00:00
+Checked 71 Lean source files.
+No sorry, admit, native_decide, unsafe, or custom axiom declarations found.
+Final theorem dependency audit: only propext, Classical.choice, Quot.sound.

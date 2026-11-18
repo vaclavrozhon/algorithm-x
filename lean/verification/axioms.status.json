@@ -1,0 +1,1 @@
+{"command": ["lake", "env", "lean", "Audit.lean"], "returncode": 0, "seconds": 5.575556516647339}

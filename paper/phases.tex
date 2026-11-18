@@ -1,0 +1,104 @@
+\section{A discount for low-degree phases}\label{sec:phases}
+The degree-two columns can be viewed as a graph on rows. Selecting
+either endpoint of an edge excludes the other endpoint, and this
+choice propagates through its connected component.
+
+\begin{definition}\label{def:h2}
+Let $H_2(I)$ have an edge $\supp_I(x)$ for every item $x$ of degree two.
+Its vertex set is the union of these two-row supports; rows incident
+with no such item are omitted. A \emph{pair component} is a connected
+component of $H_2(I)$ consisting of two vertices.
+\end{definition}
+
+After choosing one row in a component of $H_2$, degree-one propagation
+deletes the entire component or fails, before another multiway branch.
+Along each graph edge exactly one endpoint must be selected. A conflict
+between these propagated selections can only cause earlier failure.
+In particular, a component of at least three rows gives at most two
+nonfailed continuations, each deleting at least three rows.
+
+Throughout the proof put
+\begin{equation}\label{eq:constants}
+ H=\al^{-2}+\al^{-4},\quad c=2\al^{-3},\quad
+ b=\al^{-3}+\al^{-4},\quad E=\al^{-2}+\al^{-5}.
+\end{equation}
+The inequalities needed below are
+\begin{gather}\label{eq:constant-order}
+ H<1,\qquad \al^{-1}<c<1,\qquad b<E<c,\\
+ \al^{-2}b+\al^{-4}<c,\qquad
+ \al^{-2}E+\al^{-4}<c.\notag
+\end{gather}
+They follow by rational substitution from
+$1.27537<\al<1.27538$; Section~\ref{sec:certificates} records the
+finite checks. The expressions describe small search trees.
+For the uniform bounds later in the proof, fix
+\begin{equation}\label{eq:rho}
+ \rho=199/200<1.
+\end{equation}
+
+\begin{lemma}[A pair with no singleton]\label{lem:nonmono}
+Suppose a minimum-degree-two pivot belongs to a pair component
+$\{B,C\}$, and neither row is a singleton. If every smaller state has
+phase capacity at most one, branching in this component gives total
+capacity at most $b$.
+\end{lemma}
+\begin{proof}
+Every other item of either row has degree at least three; otherwise
+its degree-two column would connect a third row to this component.
+Both rows intersect at least three rows, and their sorted intersection
+counts cannot be $(3,3)$.
+
+Indeed, if $N[B]=\{B,C,J\}$, every nonpivot item of $B$ has that exact
+three-row support, so $B\subseteq C$. If both intersection counts
+were three, the neighborhoods would coincide, and an item of
+$C\setminus B$ would have degree at most two, a contradiction.
+The sorted counts are therefore at least $(3,4)$, giving $b$.
+\end{proof}
+
+\begin{lemma}[Phase discount]\label{lem:phase}
+If $I$ has minimum degree one or two, then $\ph(I)\le c$.
+\end{lemma}
+\begin{proof}
+Induct on the number of rows. Every smaller state has capacity at
+most one, by induction and the definitions at success, failure, and
+high-degree stops. Degree one gives $\ph(I)\le\al^{-1}<c$.
+At degree two, consider the component of the actual chosen pivot.
+A component of at least three rows propagates fully, giving at most
+$2\al^{-3}=c$.
+
+Suppose the chosen component is a pair and there is another
+degree-two column $z$ in a different component. Neither pivot row
+contains $z$. In either child, $z$ is still uncovered and has degree
+at most two, or is empty. Every nonfailed child has capacity at most
+$c$ by induction. If both pivot rows are nonsingletons, each deletes
+at least three rows, giving $c^2<c$. If one is a singleton, the other
+deletes at least four rows, because a count of three would enlarge
+its pair component. The bound is then $cH<c$.
+
+It remains that $H_2(I)$ consists of a single pair, on rows $U,V$.
+If neither is a singleton, Lemma~\ref{lem:nonmono} gives $b<c$.
+Otherwise $U=\{x\}$ and $V\ne\{x\}$. If $|N[V]|\ge5$, the deletions $(2,5)$ give
+$E<c$. A count below four is impossible: a nonpivot item would
+have degree two and join another row to the component.
+
+Suppose $|N[V]|=4$. Every nonpivot item of $V$ has degree at least
+three and support in $V$ plus its two external neighbors $B,C$.
+After column identification, $V=\{x,y\}$ and
+$\supp(y)=\{V,B,C\}$. Selecting $U$ deletes $U,V$ and leaves
+exactly the pair $\{B,C\}$ at $y$; call this child $I_0$.
+Selecting $V$ deletes $U,V,B,C$; call this child $I_1$.
+
+If neither $B$ nor $C$ is $\{y\}$, Lemma~\ref{lem:nonmono} in $I_0$
+gives $\ph(I)\le\al^{-2}b+\al^{-4}<c$.
+Otherwise say $B=\{y\}$. If the intersection count of $C$ in $I_0$
+is at least five, then
+$\ph(I)\le\al^{-2}E+\al^{-4}<c$.
+Distinctness gives $C\ne\{y\}$. Its count is at least four, since every non-$y$ item of $C$
+retains degree at least three. If it is four, the same support
+argument makes $C=\{y,z\}$ with $\deg(z)=3$. Only $x,y$ changed
+after deleting $U,V$, so this description of $B,C$ also holds
+before the first choice. In $I_0$ the sole pair is at $y$; in $I_1$
+it is at $z$. No other column changes, since the deleted rows are
+$\{x\},\{x,y\},\{y\},\{y,z\}$. Both smaller states have minimum
+degree two, so induction gives $\ph(I)\le cH<c$.
+\end{proof}

@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Algorithm X: a proof draft for the sharp exponential base},
+ pdfsubject={Working mathematical proof, 17 November 2026}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\al}{\alpha}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rows}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ph}{\Phi}
+\newcommand{\cnt}{\operatorname{n}}
+\newcommand{\red}[2]{#1\mathbin{|}#2}
+\title{Algorithm X: a proof draft for the sharp exponential base}
+\author{}
+\date{17 November 2026\\\small Working draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a candidate proof that the complete search tree of Algorithm X,
+with the rule of choosing a column containing the fewest available rows,
+has $\Theta(7^{n/8})$ nodes in the worst case on $n$ distinct nonempty sets.
+The bound covers arbitrary decisions
+between tied minimum columns and counts unsuccessful branches as well
+as solutions. The main step compares a phase processing columns with
+one or two available rows with the
+same phase after prescribing some of its selected rows. This permits
+an analysis of whole paths of options with one or two items, including
+the interaction of their endpoints with arbitrary other options.
+\end{abstract}
+
+\section{The question and the example to keep in mind}\label{sec:intro}
+An \emph{exact cover} of a finite universe is a collection of pairwise
+disjoint sets whose union is the universe. Algorithm X finds all such
+covers by choosing an uncovered item, trying each available set that
+contains it, and removing every intersecting set. We study the usual
+\emph{minimum-column rule}: choose an item contained in as few available
+sets as possible. A matrix row is an available set, or option; a column
+is an item. The precise state and node conventions appear in
+Section~\ref{sec:states}.
+
+The useful small example consists of the four singleton sets, one per
+item, and the four edges of a cycle on four items, shown in
+Figure~\ref{fig:c4}. A \emph{matching} is a collection of edges with
+no common endpoint. The covers are the matchings of the cycle,
+completed with singletons: one empty matching, four individual edges,
+and two pairs of opposite edges. Thus eight options
+give seven covers. Disjoint copies immediately give a lower exponential
+base of $7^{1/8}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+  \foreach \name/\x/\y in {1/0/0,2/2/0,3/2/2,4/0/2}{
+    \node[circle,draw,fill=white,inner sep=3pt] (v\name) at (\x,\y) {$\name$};
+  }
+  \draw (v1)--(v2)--(v3)--(v4)--(v1);
+  \node[align=left,anchor=west] at (3,1) {$\{1\},\{2\},\{3\},\{4\}$\\[3pt]
+    $\{1,2\},\{2,3\},\{3,4\},\{4,1\}$};
+\end{tikzpicture}
+\caption{The eight options of the four-cycle example. Each vertex
+represents its singleton option, and each edge its two-item option.
+The example has seven exact covers and a 16-node Algorithm X tree.}
+\label{fig:c4}
+\end{figure}
+
+Eppstein's analysis gives the bounds $7^{1/8}$ and $4^{1/5}$
+\cite{eppstein,knuth}; Knuth asks for the exact exponential base in
+Exercise~7.2.2.1--183. The following is the proposed answer. The proof
+is written as a working draft so that its comparison argument and
+boundary cases can be checked separately.
+
+Let $T(n)$ be the largest number of nodes in a complete tree on an input
+with $n$ distinct nonempty options and no repeated columns. We include
+the root, successful leaves, unsuccessful leaves, and forced one-child
+nodes. We even maximize over \emph{adaptive} tie decisions, which may
+use the entire preceding history. An upper bound in this model applies
+to every fixed deterministic secondary tie rule.
+
+\begin{theorem}\label{thm:main}
+Put $\al=7^{1/8}$. Then
+\[
+ T(n)=\Theta(\al^n),
+ \qquad
+ \lim_{n\to\infty}T(n)^{1/n}=\al=1.2753731068\ldots.
+\]
+\end{theorem}
+
+\paragraph{Proof idea.}
+The difficult local branching pattern removes three rows in the
+singleton branch and five in each of two other branches. Its naive
+branching sum $\al^{-3}+2\al^{-5}$ is larger than one. However, these
+choices create columns containing only one or two available options,
+which the minimum-column rule must process before making another
+higher-degree choice.
+We call this intervening part a \emph{low-degree phase}. Its stopping
+nodes form a weighted \emph{frontier}, defined precisely in
+Definition~\ref{def:phase}.
+
+The remaining difficult pivots have exactly three options: their
+singleton and two two-item sets. We call such an item \emph{regular}
+(Definition~\ref{def:regular}). Joining regular items through their
+two-item options gives ordinary paths and cycles. We analyze an entire
+such component. Its internal choices are
+matchings: the first vertex is either unmatched, or matched with its
+neighbor, giving a recurrence on one or two fewer vertices. The precise
+Fibonacci counts appear in Section~\ref{sec:paths}.
+The endpoints may meet arbitrary larger
+sets, so the boundary calculation is essential. The comparison lemma
+in Section~\ref{sec:conditioning} lets us prescribe the internal path
+choices first, even if the actual search processes some boundary rows
+earlier. Section~\ref{sec:paths} checks the resulting boundary cases.
+Finally, the low-degree phases have contracting weighted branching,
+which pays for all their internal and failed calls
+(Section~\ref{sec:accounting}). Every higher-degree root phase also
+has a uniform reserve, except for an isolated four-cycle. Such a
+component gives exactly seven continuations after deleting eight
+rows, and its constant cost can be charged directly to the other
+nodes of the tree.
+
+\section{States, reductions, and weighted phases}\label{sec:states}
+A state $I=(U,\rows)$ consists of a finite item set $U$ and a family
+$\rows$ of distinct nonempty subsets of $U$. Write $\cnt(I)=|\rows|$.
+For $x\in U$, define its \emph{support} and \emph{degree} by
+\[
+ \supp_I(x)=\{A\in\rows:x\in A\},\qquad
+ \deg_I(x)=|\supp_I(x)|.
+\]
+For an option $A$, put
+\[
+ N_I[A]=\{B\in\rows:A\cap B\ne\varnothing\}.
+\]
+This is its closed intersection neighborhood: it includes $A$ itself.
+
+A \emph{selection set} is a family $C\subseteq\rows$ of pairwise
+disjoint options. Set $U(C)=\bigcup_{A\in C}A$ and define
+\[
+ \red IC=\bigl(U\setminus U(C),
+       \{B\in\rows:B\cap U(C)=\varnothing\}\bigr),
+ \qquad
+ \dd_I(C)=\cnt(I)-\cnt(\red IC).
+\]
+Thus $\red IC$ is the state after selecting all rows of $C$. These
+reductions commute. Remaining rows lose no items, because they were
+disjoint from the selected rows, and consequently remain distinct and
+nonempty. We omit the subscript $I$ when it is clear.
+
+If two remaining items have the same support, identify them for the
+analysis. This neither changes branching outcomes nor identifies
+distinct rows: a difference at one of the identified items is also a
+difference at every other one. Original tie histories can be retained
+by an adaptive strategy on the quotient. We therefore work with no
+repeated columns at every state.
+
+Algorithm X first succeeds if $U=\varnothing$. Otherwise it chooses
+an item $x$ of minimum degree and has one child $\red I{\{A\}}$ for
+each $A\in\supp_I(x)$. Degree zero is an unsuccessful leaf. Degree one
+is a forced choice. Every selected row removes at least one row, so
+tree height is at most the initial number of rows. Empty input rows,
+if permitted, are never selected and may be ignored for this node bound.
+
+\begin{definition}[Low-degree phase]\label{def:phase}
+Starting at $I$, run Algorithm X only while its minimum degree is one
+or two. Stop at success, failure, or a state of minimum degree at least
+three. The stopping nodes form the phase's \emph{frontier}. A nonfailed
+frontier state $J$ has weight $\al^{\cnt(J)-\cnt(I)}$; a failed frontier
+has weight zero. Define its \emph{phase capacity} $\ph(I)$ to be
+the maximum total frontier weight over
+all adaptive minimum-column tie decisions in the phase. Thus
+$\ph(I)=1$ at success or an immediate high-degree stop, and
+$\ph(I)=0$ on failure.
+\end{definition}
+
+Giving a state with $n$ rows a budget $\al^n$, a frontier of total
+weight at most one fits inside that budget. The definition concerns
+the real phase frontier. Its failed and internal nodes are counted
+separately in Section~\ref{sec:accounting}.
+For a pivot $x$ of degree at least three, define its \emph{root-phase sum}
+\begin{equation}\label{eq:root-phase}
+ \Psi_x(I)=\sum_{A\in\supp_I(x)}
+       \al^{-|N_I[A]|}\ph(I|\{A\}).
+\end{equation}
+It is the largest weighted frontier after this one root choice and
+all subsequent low-degree phases. Our main task is to show
+$\Psi_x(I)\le1$ for every permitted higher-degree pivot.
+
+\input{phases}
+\input{conditioning}
+\input{paths}
+\input{local}
+\input{accounting}
+\input{certificates}
+
+\begin{thebibliography}{9}
+\bibitem{eppstein} David Eppstein.
+\emph{Analyzing Algorithm X}. 10 January 2008.
+\url{https://11011110.github.io/blog/2008/01/10/analyzing-algorithm-x.html}.
+\bibitem{knuth} Donald E. Knuth.
+\emph{The Art of Computer Programming, Volume 4B:
+Combinatorial Algorithms, Part 2}. Addison--Wesley, 2023.
+Section~7.2.2.1, Theorem E and Exercises~180--183.
+\end{thebibliography}
+\end{document}

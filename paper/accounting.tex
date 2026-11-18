@@ -1,0 +1,154 @@
+\section{Counting every call}\label{sec:accounting}
+It remains to turn the frontier inequalities into a bound for the
+whole tree. This step includes phases with no nonfailed frontier.
+
+\begin{lemma}\label{lem:phase-cost}
+A low-degree phase starting with $m$ rows makes at most
+\[
+ L\al^m\quad\text{calls},\qquad
+ L=\frac{4}{(1-\al^{-1})(1-H)}.
+\]
+Its high-degree frontier nodes are counted as calls at the end of
+the phase.
+\end{lemma}
+\begin{proof}
+Collapse forced paths, charging a failed path to the preceding
+nonfailed branching node. At a degree-two node, the nested-prefix
+lemma gives effective vectors $(2,4)$ or $(3,3)$; when both
+intersection counts are at least three the latter is immediate.
+Thus the sum of plain weights $\al^{\text{remaining rows}}$ at
+nonfailed compressed children is at most $H$ times the parent's
+weight, since $H-2\al^{-3}=\al^{-4}(\al-1)^2\ge0$.
+
+The total compressed weight over all depths is therefore at most
+$\al^m/(1-H)$. To count the collapsed calls as well, temporarily
+give \emph{every} call, including failed calls, the plain weight
+$\al^{\text{remaining rows}}$. Each call has weight at least one.
+Along a forced path the weight decreases by a factor at most
+$\al^{-1}$ per step, because each selected row deletes at least
+itself. Thus, writing $\delta=1-\al^{-1}$, either outgoing path
+from a compressed node of weight $w$ has total weight at most
+$w/\delta$. This remains true if the last call fails. The node and
+its two outgoing paths cost at most $(1+2/\delta)w$.
+
+An initial forced prefix contributes at most $\al^m/\delta$.
+Summing these bounds, with harmless double counting of endpoints,
+gives at most
+\[
+ \left(\frac1\delta+
+       \frac{1+2/\delta}{1-H}\right)\al^m
+ \le \frac{4\al^m}{\delta(1-H)}.
+\]
+An immediate success, failure, or high-degree stop is also within
+this bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First process an initial low-degree phase, if any. At a state of
+minimum degree at least three, make its actual minimum-column choice
+and then contract each following low-degree phase into its frontier.
+Proposition~\ref{prop:all-pivots} says that total frontier budget is
+at most the starting budget. This holds for every adaptive tie choice.
+The resulting finite outer forest starts with total weight at most
+$\al^n$. Its successful leaves have weight one, so their number
+$N_s$ is at most $\al^n$. Higher-degree nodes whose following phases
+all fail remain in the forest as dead ends.
+
+Call a higher-degree outer node \emph{contracting} if its chosen
+pivot is not in a regular four-cycle component. Its children have
+total weight at most $\rho$ times its own weight. Let $W$ be the
+sum of weights of all contracting nodes. Group these nodes by the
+number of contracting ancestors they have. Between two consecutive
+such nodes, all higher-degree choices are in four-cycles and do not
+increase total weight. Thus the groups have respective total weights
+at most $\al^n,\rho\al^n,\rho^2\al^n,\ldots$, and
+\begin{equation}\label{eq:contracting-mass}
+ W\le\frac{\al^n}{1-\rho}.
+\end{equation}
+In particular the number $N_c$ of contracting nodes is at most $W$,
+since each has weight at least one.
+
+For a contracting node with $m$ rows and a $k$-way root choice, let $s_i$
+be its deletion counts. Each $s_i\ge k$. By Lemma~\ref{lem:phase-cost}
+its original-call cost, including all its failed phases, is at most
+\[
+ 1+L\sum_{i=1}^k\al^{m-s_i}
+ \le (1+L M)\al^m,
+ \qquad
+ M=\sum_{k\ge1}k\al^{-k}
+   =\frac{\al^{-1}}{(1-\al^{-1})^2}<\infty.
+\]
+Double-counting a frontier call when processing its next outer node
+only increases this upper bound. Summed over contracting nodes,
+the cost is at most $(1+LM)W=O(\al^n)$.
+
+It remains to count outer nodes whose pivot lies in a regular
+four-cycle. The component is isolated: its rows are exactly its four
+singletons and four edges, so processing it affects no outside item.
+The outside state is either a success or still has minimum degree
+at least three. The
+root phase therefore has exactly seven frontier nodes, each with
+eight fewer rows and with the same outside state. Its original-call
+cost is 16, including these frontier calls. To verify this constant,
+a two-item path with its singletons has a four-node tree; a
+three-item path has $1+4+2=7$ nodes; the four-cycle has
+$1+7+4+4=16$ nodes. Minimum-column ties give the same counts by
+path and cycle symmetry.
+
+Let $N_4$ count these four-cycle outer nodes. Each has seven children.
+If the outer forest has $R$ roots, summing each node's number of
+children minus one over
+all its nodes gives $-R$. All other nodes have outdegree at least
+zero, so
+\[
+ 6N_4\le N_c+N_s-R\le W+\al^n.
+\]
+Their total cost is at most $16N_4=O(\al^n)$. Adding the successful
+outer leaves and the initial phase cost $L\al^n$ proves
+$T(n)=O(\al^n)$, with an absolute constant.
+More explicitly, the estimates give
+\[
+ T(n)\le K\al^n,\qquad K=L(1+200M)+737<9\cdot10^6;
+\]
+the final numerical bound is checked in Appendix~\ref{sec:certificates}.
+
+For the lower bound, $r$ disjoint four-cycle examples have $8r$ rows
+and $7^r$ solutions. Every complete Algorithm X tree has at least
+that many leaves. For general $n$, use $r=\lfloor n/8\rfloor$ copies
+and add at most seven forced singleton rows on new items. Rows and
+columns remain distinct. Hence $T(n)\ge7^{\lfloor n/8\rfloor}$,
+independently of the tie rule. Taking $n$-th roots proves the limit.
+\end{proof}
+
+\begin{remark}[Many calls with no solutions]
+Add to $r$ disjoint four-cycles the four three-item subsets of four
+new items. This added component has no exact cover: any two options
+intersect, and no single option covers all four items. Its tree has
+four nodes, a root and three immediate failures. A legal minimum
+tie strategy processes the four-cycles before this component, since
+all their untouched items have degree three. The resulting tree has
+$(11\cdot7^r-3)/2$ nodes and no solutions. Thus failed searches can
+themselves attain the sharp exponential base. The accounting above
+includes this case, whose complete tree has only failed leaves.
+\end{remark}
+
+\begin{corollary}\label{cor:covers}
+A family of $n$ distinct nonempty sets has at most $7^{n/8}$ exact
+covers. The bound is attained by disjoint four-cycle examples when
+$8$ divides $n$. After equal columns are identified, these are
+precisely the equality cases.
+\end{corollary}
+\begin{proof}
+Iterate the weighted frontier inequalities until every successful
+leaf is reached. Each successful leaf has weight one, and their
+total is at most the initial budget $\al^n$. Identifying equal
+columns does not change the number of covers.
+
+For equality, the initial state cannot have degree zero, one, or
+two: it would fail or have capacity at most $c<1$. A higher-degree
+pivot outside a regular four-cycle has capacity at most $\rho<1$,
+also giving strict inequality. Thus any nonempty equality case contains a
+regular four-cycle component. Removing this isolated component
+divides both the cover count and $\al^n$ by seven. Repeat in the
+remaining state to obtain precisely a disjoint union of four-cycles.
+\end{proof}
