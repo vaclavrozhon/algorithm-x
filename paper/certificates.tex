@@ -104,39 +104,3 @@ degree-four phase expression. The simpler $(3,5)$ and $(k,k+2)$
 expressions are immediately smaller than listed bounds.}
 \label{tab:cert-local}
 \end{table}
-
-\section{Supplementary computational checks}\label{sec:checks}
-The proof above uses the rational comparisons, not experimental
-search. As a supplementary audit, a state evaluator checked
-all $31{,}692$ families of distinct nonempty sets on four items whose
-columns are distinct and nonempty, and optimized adaptive minimum
-ties. The conditioning comparison was tested on
-every nonempty disjoint prescribed
-selection in those families: $487{,}448$ cases, of which $52{,}683$
-had positive left side. A separate random audit tested $347{,}186$
-conditioned cases. The exhaustive audit also checked $215{,}036$
-identities saying that adding a newly forced row to the prescription
-does not change its optimized frontier mass.
-A targeted test of $30{,}666$ regular paths with
-general outside options covered all nine boundary cases and compared
-the actual worst-tie phase, the conditioned-pattern sum, and the
-analytic bound. None violated the corresponding inequality.
-
-A second implementation, using uncovered-item states and recomputing
-available rows, checked $772{,}624$ conditioned cases and $109{,}740$
-higher-degree pivots outside regular four-cycles. It also checked
-$4{,}379$ nonstandard three-row paths for the strict discount $b$.
-An exhaustive audit of $783{,}048$ instances whose rows are precisely
-the three pivot options and their neighbors checked the two
-$(3,5,6)$ cases. All passed.
-The strict three-row discount was additionally checked on all such
-states with at most five rows, and with six rows and at most five
-additional columns, a total of $956{,}079$ states.
-These experimental weighted sums use floating-point arithmetic;
-the finite inequalities in Appendix~\ref{sec:certificates} use
-exact rational arithmetic.
-
-The scripts and exact rational numerators are kept with this working
-note. These checks are intended to catch mistakes in the classification
-or implementation; they are not a substitute for the conditioning
-proof or the argument counting failed calls.

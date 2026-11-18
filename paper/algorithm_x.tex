@@ -7,7 +7,7 @@
 \usetikzlibrary{positioning}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \hypersetup{pdftitle={Algorithm X: a proof draft for the sharp exponential base},
- pdfsubject={Working mathematical proof, 17 November 2026}}
+ pdfsubject={Working mathematical proof, 18 November 2026}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -24,7 +24,7 @@
 \newcommand{\red}[2]{#1\mathbin{|}#2}
 \title{Algorithm X: a proof draft for the sharp exponential base}
 \author{}
-\date{17 November 2026\\\small Working draft for review}
+\date{18 November 2026\\\small Working draft for review}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,7 +40,7 @@ an analysis of whole paths of options with one or two items, including
 the interaction of their endpoints with arbitrary other options.
 \end{abstract}
 
-\section{The question and the example to keep in mind}\label{sec:intro}
+\section{The problem and the extremal example}\label{sec:intro}
 An \emph{exact cover} of a finite universe is a collection of pairwise
 disjoint sets whose union is the universe. Algorithm X finds all such
 covers by choosing an uncovered item, trying each available set that
@@ -77,9 +77,15 @@ The example has seven exact covers and a 16-node Algorithm X tree.}
 
 Eppstein's analysis gives the bounds $7^{1/8}$ and $4^{1/5}$
 \cite{eppstein,knuth}; Knuth asks for the exact exponential base in
-Exercise~7.2.2.1--183. The following is the proposed answer. The proof
-is written as a working draft so that its comparison argument and
-boundary cases can be checked separately.
+Exercise~7.2.2.1--183. More explicitly, the known bounds on the
+worst-case number of nodes are
+\[
+ T(n)=\Omega(7^{n/8})\qquad\text{and}\qquad T(n)=O(4^{n/5}).
+\]
+The lower construction produces many solutions, each of which the
+algorithm must visit. The upper bound must also account for work that
+produces no solution. Closing this gap therefore requires controlling
+the entire search tree, including unsuccessful branches.
 
 Let $T(n)$ be the largest number of nodes in a complete tree on an input
 with $n$ distinct nonempty options and no repeated columns. We include
@@ -97,37 +103,21 @@ Put $\al=7^{1/8}$. Then
 \]
 \end{theorem}
 
-\paragraph{Proof idea.}
-The difficult local branching pattern removes three rows in the
-singleton branch and five in each of two other branches. Its naive
-branching sum $\al^{-3}+2\al^{-5}$ is larger than one. However, these
-choices create columns containing only one or two available options,
-which the minimum-column rule must process before making another
-higher-degree choice.
-We call this intervening part a \emph{low-degree phase}. Its stopping
-nodes form a weighted \emph{frontier}, defined precisely in
-Definition~\ref{def:phase}.
+\paragraph{Scope of the accompanying Lean proof.}
+The current Lean development proves the explicit bounds
+\[
+ 7^{\lfloor n/8\rfloor}\le T(n)\le(n+1)^3\al^n
+\]
+and the ordinary limit in Theorem~\ref{thm:main}, with the same
+node-counting and adaptive-tie conventions. It also proves these
+statements when an unused empty input row is permitted. The
+constant-factor upper bound in Theorem~\ref{thm:main}, the equality
+characterization in Corollary~\ref{cor:covers}, and the unsatisfiable
+family in Section~\ref{sec:accounting} are not conclusions of the
+current Lean development. They are separate claims of the mathematical
+argument presented here.
 
-The remaining difficult pivots have exactly three options: their
-singleton and two two-item sets. We call such an item \emph{regular}
-(Definition~\ref{def:regular}). Joining regular items through their
-two-item options gives ordinary paths and cycles. We analyze an entire
-such component. Its internal choices are
-matchings: the first vertex is either unmatched, or matched with its
-neighbor, giving a recurrence on one or two fewer vertices. The precise
-Fibonacci counts appear in Section~\ref{sec:paths}.
-The endpoints may meet arbitrary larger
-sets, so the boundary calculation is essential. The comparison lemma
-in Section~\ref{sec:conditioning} lets us prescribe the internal path
-choices first, even if the actual search processes some boundary rows
-earlier. Section~\ref{sec:paths} checks the resulting boundary cases.
-Finally, the low-degree phases have contracting weighted branching,
-which pays for all their internal and failed calls
-(Section~\ref{sec:accounting}). Every higher-degree root phase also
-has a uniform reserve, except for an isolated four-cycle. Such a
-component gives exactly seven continuations after deleting eight
-rows, and its constant cost can be charged directly to the other
-nodes of the tree.
+\input{intuition}
 
 \section{States, reductions, and weighted phases}\label{sec:states}
 A state $I=(U,\rows)$ consists of a finite item set $U$ and a family

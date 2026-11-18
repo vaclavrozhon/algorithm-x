@@ -47,7 +47,7 @@ tie policy, and the upper bound covers all adaptive tie choices.
 
 ## Imported manuscript versus formal theorem
 
-The unchanged manuscript imported on 18 November 2026 also asserts a
+The manuscript imported on 18 November 2026 also asserts a
 constant-factor bound `T(n) = Theta(7^(n/8))`, an exact-cover count bound with
 equality characterization, and an explicit unsatisfiable family. These are
 not all conclusions of the final formal development. In particular,
@@ -57,6 +57,10 @@ does not instantiate that lemma with every concrete Algorithm X obligation.
 The paper and formalization must be reconciled before submission. A successful
 Lean build alone does not certify all prose in the imported manuscript or
 establish historical novelty.
+
+The current editorial revision states this coverage explicitly after the main
+theorem. Its worked examples and exposition are ordinary mathematical text;
+the Lean sources have not been changed as part of that revision.
 
 ## Reproduction and trust
 

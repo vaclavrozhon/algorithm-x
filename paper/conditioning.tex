@@ -3,14 +3,9 @@ We next compare the actual phase with one in which some selected rows
 are prescribed in advance. The prescribed rows need not be selected
 consecutively in the original search.
 
-For example, take the three options $R=\{a\}$, $S=\{a,b\}$,
-and $T=\{b\}$, and let the original phase pivot first at $a$.
-The frontier path that selects $T$ selects $R$ and then $T$, with weight
-$\al^{-3}$. Prescribing $T$ first deletes $S,T$ and leaves $R$
-forced. The same frontier is now reached in the opposite order,
-and its weight is still $\al^{-2}\al^{-1}=\al^{-3}$.
-The next lemma extends this comparison to arbitrary phases and
-prescribed disjoint choices.
+Section~\ref{sec:intuition} illustrated this comparison by selecting
+$A$ and $C$ in either order. The next lemma extends it to arbitrary
+phases and prescribed disjoint choices.
 
 \begin{lemma}[Conditioning]\label{lem:conditioning}
 Fix any tree produced by an adaptive tie strategy for a low-degree

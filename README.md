@@ -8,8 +8,10 @@ Research on TAOCP Volume 4B, Exercise 7.2.2.1–183.
 
 ## Current status
 
-This repository is being prepared for Hexagon. The imported manuscript is an
-unchanged **working draft**, not yet a submission-ready version.
+This repository is being prepared for Hexagon. The manuscript is a
+**working draft under editorial review**, not yet a submission-ready version.
+Its opening now includes worked propagation examples and a proof overview;
+the supplementary experimental checks have been removed from the paper.
 
 The supplied Lean development proves, for the complete minimum-column
 Algorithm X search tree on n distinct options,
