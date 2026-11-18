@@ -40,7 +40,7 @@ an analysis of whole paths of options with one or two items, including
 the interaction of their endpoints with arbitrary other options.
 \end{abstract}
 
-\section{The problem and the extremal example}\label{sec:intro}
+\section{The problem and the result}\label{sec:intro}
 An \emph{exact cover} of a finite universe is a collection of pairwise
 disjoint sets whose union is the universe. Algorithm X finds all such
 covers by choosing an uncovered item, trying each available set that
@@ -50,31 +50,6 @@ sets as possible. A matrix row is an available set, or option; a column
 is an item. The precise state and node conventions appear in
 Section~\ref{sec:states}.
 
-The useful small example consists of the four singleton sets, one per
-item, and the four edges of a cycle on four items, shown in
-Figure~\ref{fig:c4}. A \emph{matching} is a collection of edges with
-no common endpoint. The covers are the matchings of the cycle,
-completed with singletons: one empty matching, four individual edges,
-and two pairs of opposite edges. Thus eight options
-give seven covers. Disjoint copies immediately give a lower exponential
-base of $7^{1/8}$.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
-  \foreach \name/\x/\y in {1/0/0,2/2/0,3/2/2,4/0/2}{
-    \node[circle,draw,fill=white,inner sep=3pt] (v\name) at (\x,\y) {$\name$};
-  }
-  \draw (v1)--(v2)--(v3)--(v4)--(v1);
-  \node[align=left,anchor=west] at (3,1) {$\{1\},\{2\},\{3\},\{4\}$\\[3pt]
-    $\{1,2\},\{2,3\},\{3,4\},\{4,1\}$};
-\end{tikzpicture}
-\caption{The eight options of the four-cycle example. Each vertex
-represents its singleton option, and each edge its two-item option.
-The example has seven exact covers and a 16-node Algorithm X tree.}
-\label{fig:c4}
-\end{figure}
-
 Eppstein's analysis gives the bounds $7^{1/8}$ and $4^{1/5}$
 \cite{eppstein,knuth}; Knuth asks for the exact exponential base in
 Exercise~7.2.2.1--183. More explicitly, the known bounds on the
@@ -82,8 +57,9 @@ worst-case number of nodes are
 \[
  T(n)=\Omega(7^{n/8})\qquad\text{and}\qquad T(n)=O(4^{n/5}).
 \]
-The lower construction produces many solutions, each of which the
-algorithm must visit. The upper bound must also account for work that
+The lower construction, explained in Section~\ref{sec:intuition-square},
+produces many solutions, each of which the algorithm must visit.
+The upper bound must also account for work that
 produces no solution. Closing this gap therefore requires controlling
 the entire search tree, including unsuccessful branches.
 

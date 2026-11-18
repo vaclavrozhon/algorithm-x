@@ -1,200 +1,225 @@
-\section{How the proof uses propagation}\label{sec:intuition}
-The upper bound rests on a dependency between successive choices.
-A branch that deletes few options often leaves another item with
-very few ways to cover it. The minimum-column rule must deal with
-that item before it can return to a more expensive branching pattern.
-We begin with an example where this dependency is completely forced,
-then return to the four-cycle, where some choices remain.
+\section{From Eppstein's bound to the sharp base}\label{sec:intuition}
+We first explain the earlier upper bound, then examine the example
+that attains the sharp exponential base. The gap between these two
+calculations will suggest what the proof needs to keep track of.
 
-\subsection{A choice that forces the next choice}\label{sec:intuition-forced}
-Take three items $a,b,c$ and four options
+\subsection{Eppstein's upper bound}\label{sec:intuition-eppstein}
+Eppstein's analysis measures each branch by how many options it
+deletes~\cite{eppstein,knuth}. If the chosen item belongs to $k$
+options, we say it has \emph{degree} $k$, and there are $k$ branches.
+Write $(d_1,\ldots,d_k)$ for their
+deletion counts. Every branch removes all $k$ options containing
+that item, so each $d_i$ is at least $k$.
+
+To test a candidate exponential base $\beta$, assign a state with
+$n$ options a budget of $\beta^n$. Its children fit that budget if
 \[
- A=\{a\},\qquad B=\{a,b\},\qquad
- C=\{b,c\},\qquad D=\{c\}.
+ \beta^{n-d_1}+\cdots+\beta^{n-d_k}\le\beta^n,
+ \qquad\text{or equivalently}\qquad
+ \sum_{i=1}^k\beta^{-d_i}\le1.
 \]
-Every item has degree two. Suppose Algorithm X chooses $a$, so its
-two branches select either $A$ or $B$.
+This compares the number of branches with the progress made in each
+one. The cost of the calls between successive branching points
+must also be counted; we return to that accounting below.
 
-Selecting $A$ covers $a$ and removes both $A$ and $B$. The uncovered
-item $b$ now occurs only in $C$, so the next choice is forced: select
-$C$. This covers $b,c$ and removes both remaining options. The
-resulting exact cover is $\{A,C\}$.
+The minimum-column rule gives more than $d_i\ge k$. In the tight
+cases $(2,3)$ and $(3,4,5)$, Eppstein shows that the pivot options
+must be nested: each is contained in the next. Some children then
+contain an item with only one available option. Unless such a child
+fails immediately, that option must be selected before any further
+branching. This extra deletion improves the two vectors to $(3,3)$
+and $(4,5,5)$, respectively.
 
-Selecting $B$ instead covers $a,b$ and removes $A,B,C$. The only
-remaining item, $c$, occurs only in $D$, which is therefore forced.
-This branch produces the cover $\{B,D\}$. Writing just the available
-options at each call, the two branches are
+After these refinements, the worst vector in his analysis is
+$(5,5,5,5)$. Four branches, each deleting five options, give
 \[
-\begin{aligned}
- \{A,B,C,D\}&\xrightarrow{\text{select }A}
- \{C,D\}\xrightarrow{\text{forced }C}\varnothing,\\
- \{A,B,C,D\}&\xrightarrow{\text{select }B}
- \{D\}\xrightarrow{\text{forced }D}\varnothing.
-\end{aligned}
+ 4\beta^{-5}=1,\qquad \beta=4^{1/5}=1.3195079\ldots.
 \]
-The first step deletes two options in one branch and three in the
-other. Including the forced step, each branch deletes all four.
-The complete tree has five calls: the root, two intermediate calls,
-and two successful leaves. Counting only the first deletion misses
-information that is already determined by that deletion.
+Thus $T(n)=O(4^{n/5})$. The analysis already uses forced choices.
+Its remaining loss comes from treating the resulting smaller
+instances as unrestricted worst cases.
 
-There is a useful graph behind this example. Make the options the
-vertices, and draw an edge for each degree-two item between its two
-options. The example gives the path in Figure~\ref{fig:propagation}.
-For each edge, exactly one endpoint must be selected. Selecting $A$
-therefore excludes $B$, forces $C$, and excludes $D$; selecting $B$
-gives the opposite pattern.
+\subsection{The tight example: a square}\label{sec:intuition-square}
+What should the true base be? Consider four items arranged around a
+square, with one singleton option at each vertex and one two-item
+option along each edge (Figure~\ref{fig:c4}). There are eight options
+in total.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=2.2cm,every node/.style={font=\small}]
- \node[circle,draw,inner sep=4pt] (A) at (0,0) {$A$};
- \node[circle,draw,inner sep=4pt] (B) at (1,0) {$B$};
- \node[circle,draw,inner sep=4pt] (C) at (2,0) {$C$};
- \node[circle,draw,inner sep=4pt] (D) at (3,0) {$D$};
- \draw (A)--node[above] {$a$} (B)
-       (B)--node[above] {$b$} (C)
-       (C)--node[above] {$c$} (D);
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+  \foreach \name/\x/\y in {1/0/0,2/2/0,3/2/2,4/0/2}{
+    \node[circle,draw,fill=white,inner sep=3pt] (v\name) at (\x,\y) {$\name$};
+  }
+  \draw (v1)--(v2)--(v3)--(v4)--(v1);
+  \node[align=left,anchor=west] at (3,1) {$\{1\},\{2\},\{3\},\{4\}$\\[3pt]
+    $\{1,2\},\{2,3\},\{3,4\},\{4,1\}$};
 \end{tikzpicture}
-\caption{Propagation through degree-two items. Vertices are options;
-each edge is an item belonging to its two endpoint options.
-Exactly one endpoint of each edge must be selected.}
-\label{fig:propagation}
+\caption{The square has eight options and seven exact covers.
+Vertices represent singleton options; edges represent two-item options.}
+\label{fig:c4}
 \end{figure}
 
-The same argument applies to a connected component of this graph:
-once one endpoint of an edge is selected, every further selection in
-the component is determined, unless a contradiction causes failure.
-The minimum-column rule processes the resulting degree-one items
-before making another choice with two or more alternatives. Other
-items can introduce conflicts, but cannot create additional ways to
-complete these forced selections. This is the propagation mechanism
-used in Section~\ref{sec:phases}.
-
-\subsection{Why looking one step ahead is not enough}\label{sec:intuition-cycle}
-Return to the eight-option four-cycle in Figure~\ref{fig:c4}, and
-pivot on item $1$. Its three options are $\{1\}$, $\{1,2\}$, and
-$\{4,1\}$. The singleton choice removes three options. Each edge
-choice removes five. A one-step estimate therefore sees the deletion
-vector $(3,5,5)$.
-
-To test the desired exponential base, imagine giving an instance
-with $m$ remaining options a budget of $\al^m$. The sum of the
-budgets of these immediate children, divided by the parent's budget,
-is
+An exact cover chooses some edges with no common endpoint---a
+\emph{matching}---and then uses singletons at all remaining
+vertices. There are just seven
+possibilities: all four singletons, one of the four edges together
+with two singletons, or one of the two pairs of opposite edges.
+With $q$ disjoint squares, these choices are independent. Hence
+$8q$ options give $7^q$ solutions, all of which appear as leaves in
+the complete search tree. This is Eppstein's lower-bound
+construction~\cite{eppstein} and explains the candidate base
 \[
- \al^{-3}+2\al^{-5}>1.
+ \al=7^{1/8}=1.2753731\ldots.
 \]
-This estimate would not prove the desired bound. But its children
-are not arbitrary smaller instances. After selecting $\{1\}$,
-the remaining options are
+The upper bound must show that no other instance can make the
+complete tree grow at a faster exponential rate. It must include
+unsuccessful searches, not just count exact covers.
+
+\subsection{Why the local estimate is not sharp}\label{sec:intuition-cycle}
+Apply the branching-vector method to the square itself. Every item
+has degree three, so we may choose item $1$. Its three options are
+$\{1\}$, $\{1,2\}$, and $\{4,1\}$.
+
+Selecting $\{1\}$ removes the singleton and the two edges meeting
+item $1$: three options. Selecting $\{1,2\}$ removes the two
+singletons and the three edges meeting either endpoint: five
+options. The third branch is symmetric. Thus the deletion vector
+is $(3,5,5)$, and at the desired base its budget is
+\[
+ \al^{-3}+2\al^{-5}=1.07475\ldots>1.
+\]
+In fact, this vector alone demands a base of about $1.29803$.
+It is not the vector that determined Eppstein's upper bound, but
+it exposes the obstacle to sharpening that bound: even on the
+tight example, an estimate using only the sizes of the immediate
+children is too pessimistic.
+
+What information did it discard? After selecting $\{1\}$, the
+remaining options are
 \[
  \{2\},\ \{3\},\ \{4\},\ \{2,3\},\ \{3,4\}.
 \]
-They form a three-item path with a singleton at each item. Its
-endpoints have degree two. Each edge choice at the original root
-instead leaves a two-item path with its singletons, again of minimum
-degree two. Thus all three branches enter a more constrained part
-of the search.
+They form a three-item path, with a singleton at each item. Its
+endpoints have degree two. Selecting either edge at the original
+root instead leaves a two-item path, also of minimum degree two.
+None of these children has a forced choice yet, so merely appending
+forced steps does not fix the estimate. But none is an arbitrary
+smaller instance either. To use its structure, we must follow the
+search farther.
 
-In this example the continuation is not entirely forced. A
-degree-one item forces an option; a degree-two item still gives two
-choices. We group both kinds of steps into a \emph{low-degree phase},
-which ends at success, failure, or the next state of minimum degree
-at least three. Once a choice starts processing a path of singleton
-and two-item options, an unfinished segment has an endpoint of degree
-at most two. The phase cannot stop while such a segment remains.
+\subsection{Follow the search until the path is gone}\label{sec:intuition-forced}
+Start with the branch selecting $\{1,2\}$. The remaining options
+are $\{3\}$, $\{4\}$, and $\{3,4\}$. If the next pivot is $3$,
+there are two choices. Selecting $\{3,4\}$ finishes the cover
+immediately. Selecting $\{3\}$ removes both options containing
+$3$, leaving $\{4\}$ as the only way to cover $4$. That last choice
+is forced. Either way, the search consumes the entire remaining
+path. This gives two continuations, both deleting all eight options
+when the initial choice is included. The branch selecting
+$\{4,1\}$ behaves the same way.
 
-The three-item residual path has three covers: use all its singletons,
-use its first edge and the remaining singleton, or use its second
-edge and the remaining singleton. Each two-item path has two covers.
-Consequently the complete root phase has $3+2+2=7$ successful
-continuations, and every continuation removes all eight original
-options. Its normalized budget is exactly
+Now consider the branch selecting $\{1\}$. On the residual path
+$2$--$3$--$4$, choose endpoint $2$. Selecting $\{2\}$ leaves the
+two-item path just analyzed, with two continuations. Selecting
+$\{2,3\}$ leaves only $\{4\}$, which is forced, giving one more.
+Choosing the other endpoint is symmetric. Altogether, the three
+root branches therefore have $3+2+2=7$ continuations. Each one
+deletes all eight original options, so their total budget is
 \[
  7\al^{-8}=1.
 \]
-This is the equality that the one-step estimate misses.
+The overestimate has disappeared: a complete traversal of the
+square fits the sharp base exactly.
+
+This suggests where to stop an analysis step. After a root choice,
+continue while the minimum degree is one or two. Stop at success,
+failure, or the next state of minimum degree at least three.
+We call the intervening search a \emph{low-degree phase}, and its
+stopping nodes the \emph{frontier}. A phase can branch; it includes
+degree-two choices as well as forced degree-one choices. On our
+paths, every unfinished segment has an endpoint of degree at most
+two, so the phase cannot stop while any segment remains.
 
 If an independent outside instance of minimum degree at least three
-is present, it remains unchanged throughout this calculation. The
-seven continuations then lead to seven occurrences of that same
-outside state. All seven occurrences count: we are bounding the
-search tree, with its repeated subproblems, rather than an algorithm
-that stores and reuses answers to them.
+is present, it stays untouched until the square has been processed.
+The seven continuations then reach seven occurrences of the same
+outside state. We count all seven: the object being bounded is the
+search tree, including repeated subproblems.
 
-\subsection{Whole paths and the problem at their ends}
-The general proof identifies the configurations that can come close
-to exhausting the budget. The difficult ones have degree-three items
-with precisely their singleton and two incident two-item options.
-We call such items \emph{regular}. Joining regular items by their
-two-item options produces paths and cycles. Here the graph's vertices
-are items, as in Figure~\ref{fig:c4}; the propagation graph in
-Figure~\ref{fig:propagation} instead has options as vertices.
+\subsection{From a square to general instances}
+The square calculation suggests analyzing paths and cycles as
+units. We must still explain why these are the structures that
+matter, and what happens when a path meets the rest of an instance.
 
-On an isolated path, each covering pattern consists of disjoint
-edges and the singletons at the unmatched items. Looking at the first
-item gives two possibilities: use its singleton, leaving one fewer
-item, or use its first edge, leaving two fewer. This gives the
-Fibonacci recurrence. Isolated cycles can be counted in the same
-way, and the four-cycle is the case that exactly uses its budget.
+The local case analysis in Section~\ref{sec:local} extends the
+branching estimates above. Almost all pivot types fit the desired
+budget after a bounded amount of additional analysis. The remaining
+types lead us to degree-three items whose options are exactly their
+singleton and two two-item sets. We call these items \emph{regular}.
+Join regular items by their two-item options. Each has at most two
+neighbors, so the resulting components are paths and cycles.
 
-A path of regular items need not be isolated. The options at its
-two ends lead to outside items that can belong to arbitrary other
-options. To estimate the residual search, we must record which of
-these two boundary items the path choices cover. There are four
-possibilities: neither, only the left one, only the right one, or
-both. We must also account for outside options that contain both
-boundary items.
+On an isolated path with singletons, a cover either uses the first
+singleton, leaving one fewer item, or the first edge, leaving two
+fewer. The number of covers therefore satisfies the Fibonacci
+recurrence. Cycles can be counted similarly. These counts, together
+with the number of deleted options, show why the four-cycle fits
+the budget exactly while the other cycles leave some room.
 
-Such an overlap reduces the number of options deleted when both
-boundaries are covered, but can make a one-boundary choice more
-restrictive. For example, suppose that after the internal path
-options are removed, each boundary has two outside options, and
-one of those options is shared. Covering the left boundary deletes
-its two options, including the shared one. The right boundary is
-then left with just its private option, which is forced on every
-nonfailed continuation. The estimate must use this extra deletion.
-Section~\ref{sec:paths} makes this tradeoff precise for all boundary
-types, including the case where the two boundary items coincide.
+A regular path can also have its two ends attached to outside
+items. Path choices may cover neither outside item, only the left
+one, only the right one, or both. These four possibilities delete
+different numbers of outside options. Overlap between the outside
+options matters too. For example, suppose each boundary item has
+two outside options and one is shared. Covering the left boundary
+deletes the shared option, leaving the right boundary with just
+its private option. That option is now forced on every nonfailed
+continuation. The proof must account for such consequences instead
+of treating each outside state as unrestricted.
+Section~\ref{sec:paths} does this for all boundary configurations.
 
-\subsection{Analyzing choices in a different order}
-There is one more obstacle: the actual minimum-column rule may
-interleave choices along the path with choices outside it. We cannot
-assume that it processes the whole path before touching a boundary.
-Instead, we group its frontier nodes by the path options selected
-on the way to them, and compare each group with a search in which
-those options are prescribed in advance.
+\subsection{Counting path choices without changing the algorithm}
+There is a further issue at these boundaries. The minimum-column
+rule may interleave choices along a path with choices outside it.
+Our analysis must respect this order, including arbitrary decisions
+between tied columns. We cannot simply tell the algorithm to finish
+the path first.
 
-The four-option example illustrates this change of order. Consider
-the branch whose cover is $\{A,C\}$. In the original order, selecting
-$A$ deletes two options and the forced $C$ deletes the other two.
-If $C$ is prescribed first, it deletes $B,C,D$, and $A$ is then
-forced. The normalized weight is unchanged:
+We instead group frontier nodes by the path options selected on the
+way to them. To bound a group, we compare it with a search in which
+those options are prescribed in advance. Here is a small example
+of why this can help. On the residual path $2$--$3$--$4$, consider
+the cover $\{\{2\},\{3,4\}\}$. Selecting $\{2\}$ first deletes
+two options, and then selecting $\{3,4\}$ deletes the remaining
+three. Prescribing $\{3,4\}$ first instead deletes four options
+and leaves the singleton $\{2\}$ forced. The total deletion is
+the same in both orders:
 \[
- \al^{-2}\al^{-2}=\al^{-3}\al^{-1}=\al^{-4}.
+ \al^{-2}\al^{-3}=\al^{-4}\al^{-1}=\al^{-5}.
 \]
-For a general phase the comparison is an inequality, proved in
-Section~\ref{sec:conditioning}. It retains every frontier occurrence
-with its actual multiplicity. This lets us enumerate the possible
-path coverings first, while still bounding the tree produced by
-the actual minimum-column rule.
+In general, the comparison is an inequality rather than an
+equality. The conditioning lemma in Section~\ref{sec:conditioning}
+proves the direction we need, keeping the multiplicity of every
+frontier occurrence. It allows us to count the path coverings first
+and estimate the resulting outside states, while still bounding
+the tree produced by the actual algorithm. This is an analysis
+of the original Algorithm X; it adds no reduction rule or tie rule.
 
-\subsection{From frontier budgets to the whole tree}
-The remaining proof has two tasks. The local classification in
-Section~\ref{sec:local} shows that all higher-degree pivots outside
-the regular cases have enough deletions, forced choices, or failed
-branches to fit their budgets. The path and cycle analysis then
-handles the regular cases. Apart from an isolated four-cycle, each
-higher-degree root phase uses at most a fixed fraction
-$\rho=199/200$ of its initial budget.
+\subsection{Paying for all the calls}
+We have described how to bound the total budget at a phase's
+frontier. The last task is to count the calls made before reaching
+it, including branches that fail. Even the square has sixteen calls,
+not just its seven successful leaves.
 
-These bounds control the surviving frontier, but the intervening
-calls and failed branches also cost time. Section~\ref{sec:accounting}
-charges them separately. The uniform loss of budget pays for the
-nonexceptional phases. The exceptional four-cycle phase has a fixed
-cost and exactly seven continuations, so its cost can be bounded
-using the branching structure of the resulting tree. This last
-accounting step is where the written proof obtains a constant-factor
-upper bound; the current Lean development instead proves a cubic
-overhead, which already suffices for the same exponential base.
+The path analysis and the remaining local cases establish a little
+more than a budget of one: every higher-degree root phase outside
+an isolated four-cycle uses at most a fixed fraction
+$\rho=199/200$ of its initial budget. The unused fraction pays for
+the intervening calls. The exceptional square has a fixed cost and
+exactly seven continuations, so its costs can be charged using the
+branching structure of the resulting tree.
+Section~\ref{sec:accounting} makes this last step precise. It is
+where the written argument obtains a constant-factor upper bound;
+the current Lean development instead proves a cubic overhead,
+which already suffices for the same exponential base.
