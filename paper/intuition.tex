@@ -8,9 +8,10 @@ Eppstein's analysis measures each branch by how many options it
 deletes~\cite{eppstein,knuth}. Suppose the chosen item $x$ belongs
 to $k$ options $A_1,\ldots,A_k$. We call $x$ the \emph{pivot},
 say it has \emph{degree} $k$, and make one branch for each $A_i$.
-Write $(d_1,\ldots,d_k)$ for the numbers of options deleted by
-these choices. Every $A_i$ contains $x$, so selecting any one of
-them removes all $k$ of them. Thus each $d_i$ is at least $k$.
+The \emph{deletion vector} $(d_1,\ldots,d_k)$ records how many
+options each choice removes. Every $A_i$ contains $x$, so selecting
+any one of them removes all $k$ options containing $x$. Thus
+each $d_i$ is at least $k$.
 
 To test a candidate exponential base $\beta$, assign a state with
 $n$ options a budget of $\beta^n$. Its children fit that budget if
@@ -19,8 +20,10 @@ $n$ options a budget of $\beta^n$. Its children fit that budget if
  \qquad\text{or equivalently}\qquad
  \sum_{i=1}^k\beta^{-d_i}\le1.
 \]
-For example, the vector $(2,2)$ gives two continuations, each
-deleting two options. Its branching equation is
+A vector may also record only guaranteed lower bounds on the
+deletions. Larger entries give a stronger estimate, because the
+remaining subproblems are smaller. For example, the vector
+$(2,2)$ gives two continuations, each deleting two options. Its branching equation is
 \[
  2\beta^{-2}=1,\qquad \beta=\sqrt{2}.
 \]
@@ -41,8 +44,8 @@ More branches do not automatically mean a worse bound: they also
 guarantee more deletions. For integers $k\ge3$, the value $k^{1/k}$
 decreases, since $(\log k)/k$ does. The worst case is therefore
 $(3,3,3)$, giving the naive bound $T(n)=O(3^{n/3})$.
-Degree zero stops the search, and degree one gives a forced step
-with no branching. No assumption about how the pivot is chosen
+An uncovered item of degree zero makes the branch fail; an item
+of degree one forces its only option, without branching. No assumption about how the pivot is chosen
 was needed for this first bound.
 
 \paragraph{Now use the minimum-column rule.}
@@ -69,11 +72,12 @@ $A_1\subsetneq A_2\subsetneq A_3$.
 Eppstein extends this reasoning to larger pivot degrees. At degree
 three the deletion counts must be at least $(3,4,5)$ or $(4,4,4)$;
 in the first case, equality forces the three options to be nested.
-The general structural argument is included in
-Lemma~\ref{lem:nested}. At this stage the worst vectors are
-$(2,3)$ and $(3,4,5)$, both giving a base of about $1.32472$.
-This already improves the naive estimate, but it still ignores
-what the next call must do.
+Applying the same argument at all pivot degrees gives no worse
+vector than $(2,3)$ or $(3,4,5)$; both require a base of about
+$1.32472$. Lemma~\ref{lem:nested} supplies the general argument.
+So the minimum-column rule already improves the naive base
+$1.44225\ldots$, even before we examine what happens after each
+choice.
 
 \paragraph{Then follow the forced choices.}
 Consider the three-option instance
@@ -107,8 +111,9 @@ two options and then one more, without another choice.
 
 Selecting $B$ instead covers both items and removes all three
 options immediately. The two branches thus start with deletion
-counts $(2,3)$, but after the forced step both have deleted three:
-the effective vector is $(3,3)$.
+counts $(2,3)$, but after the forced step both have deleted three.
+We call $(3,3)$ the \emph{effective vector}: it includes deletions
+caused by forced choices after the initial selection.
 
 The same reasoning applies to every $(2,3)$ case. We just proved
 that $A\subsetneq B$. Choose $y\in B\setminus A$. Since selecting
@@ -119,15 +124,19 @@ $A,B$, only $C$ can cover $y$. Unless the child fails immediately,
 a forced choice must occur before any further branching, deleting
 at least one additional option.
 
-For the nested $(3,4,5)$ case, the first two children similarly
-have a forced choice or fail. Counting at least one extra deletion
-in each improves the vector to $(4,5,5)$. Thus both cases that
-required the base $1.32472$ become cheaper once their immediate
-consequences are included.
+Eppstein also applies this idea at degree three, when the pivot
+options are nested and their initial deletion counts are $(3,4,5)$.
+The first two choices each force another selection, unless the
+branch fails. Counting at least one extra deletion in each gives
+the effective vector $(4,5,5)$. The third choice already deletes
+five options. Thus both the degree-two vector $(2,3)$ and the
+degree-three vector $(3,4,5)$ improve once forced choices are
+included.
 
-After checking the remaining cases, the worst vector in Eppstein's
-analysis is $(5,5,5,5)$. Four branches, each deleting five options,
-give
+Eppstein's full analysis combines these improvements with estimates
+for the other pivot configurations. Its largest required base comes
+from the degree-four estimate $(5,5,5,5)$: four choices, each
+guaranteed to delete at least five options. This gives
 \[
  4\beta^{-5}=1,\qquad \beta=4^{1/5}=1.3195079\ldots.
 \]
@@ -136,10 +145,10 @@ We first strengthen these local estimates and determine how much
 that alone improves the exponential base.
 
 \subsection{Pushing Eppstein's local analysis further}\label{sec:intuition-local}
-We now make three refinements. The first follows forced choices
-farther; the second discards branches that must fail; the third
-combines these observations in a case that was expensive for
-Eppstein.
+We now improve these estimates in three ways: count all deletions
+caused by forced choices, discard branches that fail immediately,
+and combine these arguments to improve the degree-four estimate
+$(5,5,5,5)$ that determined Eppstein's bound.
 
 \paragraph{Follow the forced choices to their end.}
 Consider the five options
@@ -148,7 +157,7 @@ Consider the five options
  D=\{y,z\},\quad E=\{z\}.
 \]
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
  option/.style={draw=black!70,line width=.7pt},
@@ -179,7 +188,7 @@ each branch one step farther.
 
 Selecting $A$ removes $A,B,C$. The uncovered item $y$ now occurs
 only in $D$, so $D$ is forced. Selecting it removes both $D$ and
-$E$: the branch has deleted all five options, not just four.
+$E$, bringing the total to five deletions.
 Selecting $B$ removes $A,B,C,D$ and forces the remaining option
 $E$. Selecting $C$ removes everything immediately. Thus
 \[
@@ -191,16 +200,15 @@ $E$. Selecting $C$ removes everything immediately. Thus
  C&5&\text{none}&5
 \end{array}
 \]
-The effective vector is $(5,5,5)$. Eppstein's estimate $(4,5,5)$
-counted at least one extra deletion after selecting $A$; here the
-forced option necessarily deletes two.
+For this initial $(3,4,5)$ configuration, Eppstein's analysis
+used the effective vector $(4,5,5)$. Our calculation gives the
+stronger vector $(5,5,5)$: after selecting $A$, the forced choice
+$D$ removes two more options, not just one.
 
-Lemma~\ref{lem:nested} gives the general form. When several initial
-deletion counts are as small as possible, the corresponding options
-form a nested prefix. Selecting an earlier option exposes a forced
-choice that removes the remaining external neighbors associated
-with that prefix. We count all these deletions before returning to
-the branching calculation.
+The same principle applies to longer chains of nested options.
+Lemma~\ref{lem:nested} shows when small initial deletion counts
+force such a chain, and how many options the resulting forced
+choices must delete.
 
 \paragraph{Check whether a child can survive.}
 Now consider
@@ -209,7 +217,7 @@ Now consider
  D=\{x,y,z\}.
 \]
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.9cm,y=.9cm,every node/.style={font=\small},
  option/.style={draw=black!70,line width=.7pt},
@@ -239,9 +247,8 @@ choice deletes all four options. The raw vector is $(4,4,4)$.
 
 But selecting $A$ leaves $z$ uncovered, with no option left to
 cover it. That child fails immediately. Selecting $B$ similarly
-leaves $y$ uncovered. Only selecting $D$ succeeds. The three
-children are still calls in the search tree, but only one
-contributes a continuation.
+leaves $y$ uncovered. Only selecting $D$ succeeds. Of the three choices, only $D$ therefore contributes to the
+continuation budget.
 
 The general test is just as simple. The \emph{deletion neighborhood}
 of an option is the collection of options it intersects, including
@@ -253,18 +260,18 @@ neighborhood, at most one can contain all the others. This is
 Lemma~\ref{lem:equal-neighborhoods}.
 
 \paragraph{Combine failures and forced choices.}
-Suppose a degree-$k$ pivot has no branch deleting just its $k$
-pivot options. Every branch then deletes at least $k+1$ options.
-Call one \emph{small} if it deletes exactly $k+1$: besides the
-$k$ pivot options, it intersects only one external option.
+Let $x$ be a degree-$k$ pivot. Call the $k$ options containing
+$x$ the \emph{pivot options}, and all other options \emph{external}.
+Consider configurations where every choice removes at least one
+external option in addition to the $k$ pivot options. Call a
+choice \emph{small} if it removes exactly one external option,
+for a total of $k+1$ deletions.
 
-Two small choices with the same external option have the same
-deletion neighborhood. By the previous observation, at most one
-of them can survive. If two small choices have different external
-options, the minimum-degree rule gives a different saving: selecting
-either leaves an item from the other choice with only its external
-option available. That option is forced, bringing the total deletion
-to at least $k+2$.
+Two small choices that remove the same external option delete
+exactly the same $k+1$ options. The failure test above therefore
+leaves at most one of these children alive. With different external
+options, both children may survive. The saving then comes from
+an extra forced choice, as the following example shows.
 
 For a concrete degree-four example, take
 \[
@@ -275,7 +282,7 @@ For a concrete degree-four example, take
  F&=\{z\}.&&
 \end{aligned}
 \]
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.95cm,y=.95cm,every node/.style={font=\small},
  option/.style={draw=black!70,line width=.7pt},
@@ -303,14 +310,15 @@ For a concrete degree-four example, take
   \node[fill=white,inner sep=1pt] at (\xx,\yy) {$\name$};
  }
 \end{tikzpicture}
-\caption{Each item belongs to four options. The small choices
-$A_1,A_2$ have different external neighbors $B_1,B_2$.
-Choosing $A_1$ leaves $y$ only in $B_2$, so $B_2$ is forced.}
+\caption{Each item belongs to four options. Choosing $A_1$
+deletes the four pivot options and $B_1$. Only $B_2$ remains
+available to cover $y$, so it is forced.}
 \label{fig:external-forcing}
 \end{figure}
 Every item has degree four, so $x$ is an allowed pivot.
 Both $A_1$ and $A_2$ delete five options: the four pivot options
-and their respective external neighbor $B_1$ or $B_2$.
+and the one external option they intersect, $B_1$ or $B_2$,
+respectively.
 The item $y$ belongs to $A_2,A_3,A_4,B_2$. Selecting $A_1$
 removes the first three of these, leaving $B_2$ forced.
 In this example selecting $B_2$ also removes $F$, so the branch
@@ -318,27 +326,28 @@ deletes all seven options. For the general bound, it suffices
 that the forced choice increases the initial five deletions
 to at least six.
 
-Lemma~\ref{lem:q0} completes this argument, including the fact
-that three or more small choices must all have the same external
-neighbor. Consequently at most one surviving branch needs to be
-charged only $k+1$ deletions; all the others can be charged at
-least $k+2$. The uniform effective vector is
+In general, Lemma~\ref{lem:q0} shows that at most one small
+choice can survive without an additional forced deletion.
+All other surviving branches delete at least $k+2$ options,
+either immediately or after their forced choices. Thus these
+configurations have the effective vector
 \[
  (k+1,k+2,\ldots,k+2).
 \]
-At degree four this replaces Eppstein's estimate $(5,5,5,5)$ by
-$(5,6,6,6)$. The latter needs only the base
+For this family of degree-four configurations, Eppstein used
+the vector $(5,5,5,5)$. Combining the failure test with forced
+choices improves that estimate to $(5,6,6,6)$, whose base is
 $1.2739063\ldots$, the root of
 \[
  \beta^{-5}+3\beta^{-6}=1.
 \]
-This is a bound for this family of cases; we still have to find
-the worst case among all the other pivot configurations.
+This improves the degree-four estimate. The overall bound must
+also accommodate the other pivot degrees.
 
 \paragraph{How far do these three refinements get us?}
-Applying these lemmas to every pivot degree leaves $(3,5,5)$
-as the vector requiring the largest base. If we stop refining
-the local estimates here, we obtain
+Among all vectors allowed by these three lemmas, $(3,5,5)$
+requires the largest base: one branch may delete only three
+options, and the other two only five each. These counts give
 \[
  \gamma^{-3}+2\gamma^{-5}=1,\qquad
  \gamma=1.2980299\ldots.
@@ -347,35 +356,72 @@ Including all intervening calls gives
 $T(n)=O((n+1)\gamma^n)$; the argument is given in
 Section~\ref{sec:local-intermediate}. Thus the three refinements
 already improve Eppstein's exponential base from $1.3195079\ldots$
-to $1.2980299\ldots$. To reach $\al=1.2753731\ldots$, we need
-more information about what happens inside the remaining children.
+to $1.2980299\ldots$. To improve further, we must examine what
+happens after the three choices in the $(3,5,5)$ configuration.
 
 \subsection{Follow whole paths}\label{sec:intuition-paths}
-To improve on $1.2980299\ldots$, we must look beyond the first
-choice in the remaining $(3,5,5)$ case. The local analysis in
-Section~\ref{sec:local} reduces the difficulty to a pivot with
-three options
+We now examine the options themselves, rather than just their
+deletion counts. The case analysis in Section~\ref{sec:local}
+shows that the only configurations needing more than local
+estimates have a degree-three pivot $x$ with options
 \[
  \{x\},\qquad \{x,y\},\qquad \{x,z\}.
 \]
-Call an item with this form \emph{regular}. Join regular items
-by their two-item options. Each has at most two neighbors, so
-we obtain paths and cycles.
+An item with exactly its singleton and two two-item options is
+called \emph{regular}. Form a graph whose vertices are the regular
+items and whose edges are the options containing two of them
+(Figure~\ref{fig:regular-representation}). Singleton options are
+omitted. Every vertex has at most two neighbors, so the components
+are paths and cycles.
 
-A choice touching such a component exposes endpoints with at
-most two available options. Instead of stopping after that
-choice, follow the entire branching subtree while these
-low-degree choices are resolved. Every surviving continuation
-must finish the affected component. We can therefore charge
-the whole continuation for all the options it removes.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ option/.style={draw=black!70,line width=.7pt},
+ tag/.style={fill=white,inner sep=1.5pt}]
+ \draw[option,rotate around={56.31:(-.5,.75)}]
+  (-.5,.75) ellipse (1.15 and .32);
+ \draw[option,rotate around={-56.31:(.5,.75)}]
+  (.5,.75) ellipse (1.15 and .32);
+ \draw[option] (0,0) ellipse (1.3 and .32);
+ \foreach \name/\xx/\yy in {x/0/1.5,y/-1/0,z/1/0}{
+  \draw[option] (\xx,\yy) circle (.16);
+  \node[inner sep=0pt] at (\xx,\yy) {$\name$};
+ }
+ \node[tag] at (-.86,1.01) {$\{x,y\}$};
+ \node[tag] at (.86,1.01) {$\{x,z\}$};
+ \node[tag] at (0,-.32) {$\{y,z\}$};
+ \node at (0,-.85) {options as sets};
+ \draw[->] (1.85,.65)--(3.35,.65);
+ \begin{scope}[shift={(5.2,0)}]
+  \node[circle,draw,inner sep=2.5pt] (x) at (0,1.5) {$x$};
+  \node[circle,draw,inner sep=2.5pt] (y) at (-1,0) {$y$};
+  \node[circle,draw,inner sep=2.5pt] (z) at (1,0) {$z$};
+  \draw (x)--(y)--(z)--(x);
+  \node at (0,-.85) {graph of regular items};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: three regular items and their six options---three
+singletons and three pairs. Right: each item becomes a vertex
+and each pair becomes an edge. The singleton options are implicit.}
+\label{fig:regular-representation}
+\end{figure}
 
-The counting is simple for an isolated path (Figure~\ref{fig:intuition-path}). At its first item,
-a cover either takes the singleton or takes the first edge,
-leaving one or two fewer items. Thus the number of covers is
+Selecting a singleton or an edge option removes the vertices it
+covers and all edges touching them. Any remaining pieces of that
+component are paths. An exposed endpoint has only its singleton
+and, possibly, one incident edge available. Follow the branching
+subtree until these paths are fully processed, counting all
+deletions along each continuation.
+
+Let $F_r$ count the exact covers of an isolated path on $r$ items
+(Figure~\ref{fig:intuition-path}). Its first item is covered either
+by its singleton or by the first edge. These choices leave paths
+on $r-1$ or $r-2$ items, respectively, so
 \[
  F_0=F_1=1,\qquad F_r=F_{r-1}+F_{r-2}.
 \]
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.3cm,every node/.style={font=\small}]
  \foreach \i in {1,...,4}{
@@ -388,10 +434,12 @@ one two-item option at each edge. Choosing $\{1\}$ leaves a
 three-item path; choosing $\{1,2\}$ leaves a two-item path.}
 \label{fig:intuition-path}
 \end{figure}
-A cycle of $r$ items has $F_r+F_{r-2}$ covers and $2r$ options.
-The largest base required by these isolated path and cycle
-counts occurs at the four-item cycle: $F_4+F_2=5+2=7$ covers
-for eight options. It gives
+On a cycle of $r$ items, fix one item. Its singleton leaves a path on $r-1$
+items; either of its two edges leaves a path on $r-2$ items.
+The cycle therefore has $F_{r-1}+2F_{r-2}=F_r+F_{r-2}$ covers
+and $2r$ options. Among these paths and cycles, the largest
+required base comes from the four-item cycle: $F_4+F_2=5+2=7$
+covers for eight options. It gives
 \[
  \al=7^{1/8}=1.2753731\ldots.
 \]
@@ -405,7 +453,7 @@ calls, including failed branches, giving $T(n)=O(\al^n)$.
 Take four items around a square, with a singleton option at
 each vertex and a two-item option at each edge. There are eight
 options in total.
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
  \foreach \name/\x/\y in {1/0/0,2/2/0,3/2/2,4/0/2}{
@@ -421,11 +469,12 @@ of the two pairs of opposite edges.}
 \label{fig:c4}
 \end{figure}
 
-This is also where following the paths makes the difference.
-The first choice gives $(3,5,5)$, but its children are a
-three-item path with three covers and two two-item paths with
-two covers each. Following them to completion gives seven
-continuations, each deleting all eight options:
+Pivot on item $1$. Selecting $\{1\}$ deletes three options
+and leaves the path $2$--$3$--$4$, with three covers. Selecting
+$\{1,2\}$ or $\{1,4\}$ deletes five options and leaves a
+two-item path, with two covers. Thus the one-step vector
+$(3,5,5)$ becomes $3+2+2=7$ complete continuations, each
+deleting all eight options:
 \[
  7\al^{-8}=1.
 \]
