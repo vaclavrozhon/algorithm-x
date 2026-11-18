@@ -5,11 +5,12 @@ calculations will suggest what the proof needs to keep track of.
 
 \subsection{Eppstein's upper bound}\label{sec:intuition-eppstein}
 Eppstein's analysis measures each branch by how many options it
-deletes~\cite{eppstein,knuth}. If the chosen item belongs to $k$
-options, we say it has \emph{degree} $k$, and there are $k$ branches.
-Write $(d_1,\ldots,d_k)$ for their
-deletion counts. Every branch removes all $k$ options containing
-that item, so each $d_i$ is at least $k$.
+deletes~\cite{eppstein,knuth}. Suppose the chosen item $x$ belongs
+to $k$ options $A_1,\ldots,A_k$. We call $x$ the \emph{pivot},
+say it has \emph{degree} $k$, and make one branch for each $A_i$.
+Write $(d_1,\ldots,d_k)$ for the numbers of options deleted by
+these choices. Every $A_i$ contains $x$, so selecting any one of
+them removes all $k$ of them. Thus each $d_i$ is at least $k$.
 
 To test a candidate exponential base $\beta$, assign a state with
 $n$ options a budget of $\beta^n$. Its children fit that budget if
@@ -18,26 +19,105 @@ $n$ options a budget of $\beta^n$. Its children fit that budget if
  \qquad\text{or equivalently}\qquad
  \sum_{i=1}^k\beta^{-d_i}\le1.
 \]
-This compares the number of branches with the progress made in each
-one. The cost of the calls between successive branching points
-must also be counted; we return to that accounting below.
+For example, a vector $(2,2)$ gives two subproblems with two fewer
+options each. Its comparison recurrence is
+$R(n)=2R(n-2)+1$, with exponential base $\sqrt{2}$.
+We will use the budget calculation to compare such recurrences,
+leaving the detailed accounting for all calls until the end.
 
-The minimum-column rule gives more than $d_i\ge k$. In the tight
-cases $(2,3)$ and $(3,4,5)$, Eppstein shows that the pivot options
-must be nested: each is contained in the next. Some children then
-contain an item with only one available option. Unless such a child
-fails immediately, that option must be selected before any further
-branching. This extra deletion improves the two vectors to $(3,3)$
-and $(4,5,5)$, respectively.
+\paragraph{First ignore the minimum-column rule.}
+Using only $d_i\ge k$ gives the vector
+$(k,\ldots,k)$ with $k$ entries. Its required base satisfies
+$k\beta^{-k}=1$, so $\beta=k^{1/k}$. The first possibilities are
+\[
+\begin{array}{c|c|c}
+ \text{number of branches}&\text{deletion vector}&\text{required base}\\ \hline
+ 2&(2,2)&2^{1/2}=1.41421\ldots\\
+ 3&(3,3,3)&3^{1/3}=1.44225\ldots\\
+ 4&(4,4,4,4)&4^{1/4}=1.41421\ldots
+\end{array}
+\]
+More branches do not automatically mean a worse bound: they also
+guarantee more deletions. For integers $k\ge3$, the value $k^{1/k}$
+decreases, since $(\log k)/k$ does. The worst case is therefore
+$(3,3,3)$, giving the naive bound $T(n)=O(3^{n/3})$.
+Degree zero stops the search, and degree one gives a forced step
+with no branching. No assumption about how the pivot is chosen
+was needed for this first bound.
 
-After these refinements, the worst vector in his analysis is
-$(5,5,5,5)$. Four branches, each deleting five options, give
+\paragraph{Now use the minimum-column rule.}
+Suppose the minimum degree is two and the pivot $x$ belongs to
+distinct options $A$ and $B$. Can the deletion vector really be
+$(2,2)$? Since $A\ne B$, some item $y$ belongs to one but not the
+other; say $y\in B\setminus A$. The minimum-degree assumption says
+that $y$ must occur in another option $C$, distinct from $A,B$.
+Selecting $B$ therefore removes at least $A,B,C$. After sorting
+the two deletion counts, they must be at least $(2,3)$.
+
+There is more structure when these counts are exactly $(2,3)$.
+Suppose selecting $A$ deletes only $A,B$. Every item of $A$ must
+occur in at least two options, and any such option would intersect
+$A$ and be deleted. The other option must therefore be $B$.
+Consequently every item of $A$ belongs to $B$:
+\[
+ A\subsetneq B.
+\]
+This is what \emph{nested options} means: the sets containing the
+pivot fit inside one another. For three options, nesting means
+$A_1\subsetneq A_2\subsetneq A_3$.
+
+Eppstein extends this reasoning to larger pivot degrees. At degree
+three the deletion counts must be at least $(3,4,5)$ or $(4,4,4)$;
+in the first case, equality forces the three options to be nested.
+The general structural argument is included in
+Lemma~\ref{lem:nested}. At this stage the worst vectors are
+$(2,3)$ and $(3,4,5)$, both giving a base of about $1.32472$.
+This already improves the naive estimate, but it still ignores
+what the next call must do.
+
+\paragraph{Then follow the forced choices.}
+Consider the three-option instance
+\[
+ A=\{x\},\qquad B=\{x,y\},\qquad C=\{y\}.
+\]
+Both items have degree two. Choose $x$ as the pivot. Its two options
+are nested, $A\subsetneq B$, and the branches select $A$ or $B$.
+
+Selecting $A$ removes $A,B$, leaving only $C$. Item $y$ is still
+uncovered, so the next call must select $C$. This branch deletes
+two options and then one more, without another choice.
+
+Selecting $B$ instead covers both items and removes all three
+options immediately. The two branches thus start with deletion
+counts $(2,3)$, but after the forced step both have deleted three:
+the effective vector is $(3,3)$.
+
+The same reasoning applies to every $(2,3)$ case. We just proved
+that $A\subsetneq B$. Choose $y\in B\setminus A$. Since selecting
+$B$ deletes exactly three options, there is a unique third option
+$C$ intersecting $B$. The degree of $y$ is at least two, so its
+options must be exactly $B,C$. After selecting $A$ and deleting
+$A,B$, only $C$ can cover $y$. Unless the child fails immediately,
+a forced choice must occur before any further branching, deleting
+at least one additional option.
+
+For the nested $(3,4,5)$ case, the first two children similarly
+have a forced choice or fail. Counting at least one extra deletion
+in each improves the vector to $(4,5,5)$. Thus both cases that
+required the base $1.32472$ become cheaper once their immediate
+consequences are included.
+
+After checking the remaining cases, the worst vector in Eppstein's
+analysis is $(5,5,5,5)$. Four branches, each deleting five options,
+give
 \[
  4\beta^{-5}=1,\qquad \beta=4^{1/5}=1.3195079\ldots.
 \]
-Thus $T(n)=O(4^{n/5})$. The analysis already uses forced choices.
-Its remaining loss comes from treating the resulting smaller
-instances as unrestricted worst cases.
+This is the upper bound $T(n)=O(4^{n/5})$ we want to sharpen.
+The progression is from deletion counts alone, to restrictions
+imposed by the minimum-column rule, to forced choices in the
+children. The next example will show why even this last estimate
+still loses information.
 
 \subsection{The tight example: a square}\label{sec:intuition-square}
 What should the true base be? Consider four items arranged around a
