@@ -18,9 +18,11 @@ Algorithm X search tree on n distinct options,
     lim T(n)^(1/n) = 7^(1/8).
 
 The manuscript additionally claims a constant-factor upper bound. That
-stronger assertion is **not** covered by the final Lean theorem. The imported
-verification records are in `lean/verification/`; independent reproduction
-and reconciliation of the manuscript with the formal proof are in progress.
+stronger assertion is **not** covered by the final Lean theorem. A fresh local build and final theorem axiom audit passed on 18 November 2026
+(Lean 4.30.0, macOS arm64). The records and exact source hashes are in
+[`verification/2026-11-18-macos/`](verification/2026-11-18-macos/).
+The original records remain in `lean/verification/`. Reconciliation of the
+manuscript with the formal proof is still pending author review.
 
 ## Reproduce the formal proof
 
@@ -32,6 +34,9 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 ```
+
+Alternatively, run `python3 scripts/verify.py --cache` from the repository root.
+See the [formalization map](docs/FORMALIZATION.md) for precise coverage.
 
 Keep `lake-manifest.json`: it pins Mathlib and all transitive dependencies.
 The axiom audit must show only `propext`, `Classical.choice`, and `Quot.sound`.
