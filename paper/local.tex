@@ -1,6 +1,10 @@
-\section{The local cases outside regular paths}\label{sec:local}
-We now check that every higher-degree pivot is covered either by
-Proposition~\ref{prop:regular} or by a local branching estimate.
+\section{Extending Eppstein's local analysis}\label{sec:local}
+We first push the local branching analysis as far as it will go.
+Nested options, immediately failed children, and the phase discount
+from Lemma~\ref{lem:phase} settle almost every configuration.
+The goal of this section is to isolate the precise case they leave
+unresolved; no estimate for paths or cycles is used here.
+
 The first structure lemma is the one underlying Eppstein's analysis
 \cite{eppstein,knuth}; we include its proof to specify the forced
 choices used later.
@@ -104,8 +108,19 @@ at $k=3,4$ are below one. For~\eqref{eq:nested-vector}, it is
 \end{equation}
 For $k\ge3$ this decreases in $q$. For $q\ge2$ its maximum is
 $B(3,2)=2\al^{-4}+\al^{-6}<1$. For $q=1,k\ge6$, its maximum is
-$B(6,1)<1$. The elementary ratio comparisons and finite inequalities
-are recorded in Section~\ref{sec:certificates}.
+$B(6,1)<1$. For the ratio comparisons, the same rational bracket gives
+\[
+ \al+1<3,\qquad (\al-1)(\al+3)>1,
+\]
+\[
+ (\al-1)\bigl(3+2(\al^2-1)\bigr)>1,\qquad
+ (\al-1)(\al^2+5)>1.
+\]
+The first makes $B(k,q)$ decrease with $q$; the third and fourth
+make $B(k,2)$ and $B(k,1)$ decrease in the stated ranges of $k$.
+The second gives the decrease of the $q=0$ expression for $k\ge4$.
+The resulting finite upper bounds appear in
+Section~\ref{sec:certificates}.
 
 It remains to consider $q=1$ and $k=3,4,5$. Here the first row is
 the singleton $A_0=\{x\}$ and every other intersection count is at
@@ -155,25 +170,10 @@ leaves a private item of degree two. Thus the phase sum is at most
  c\al^{-4}+3\al^{-7}<1.
 \]
 
-\paragraph{The case $(3,5,5)$.}
-Write $P=\{A_0,A_1,A_2\}$ and $E_i=N[A_i]\setminus P$, each of
-size two. If $E_1=E_2$, Lemma~\ref{lem:equal-neighborhoods} gives
-$(3,5)$. If the intersection has size one, neither row contains the
-other. A private item of $A_i$ has support $\{A_i\}\cup E_i$.
-Selecting the other row leaves it forced in the unique external
-difference. Both nonsingleton branches therefore delete six rows.
-The singleton child has an item of degree at most two, giving
-\[
- c\al^{-3}+2\al^{-6}=4\al^{-6}<1.
-\]
-If $E_1,E_2$ are disjoint, no nonpivot item can belong to both pivot
-rows. Every such item of $A_i$ has support exactly
-$\{A_i\}\cup E_i$, so these items coalesce. The rows are
-$\{x,y\},\{x,z\}$ with $y,z$ of degree three. Thus $x$ is regular,
-and Proposition~\ref{prop:regular} applies.
-
 \paragraph{The case $(3,5,6)$.}
-Now $|E_1|=2$, $|E_2|=3$. The singleton child leaves a non-$x$
+Write $P=\{A_0,A_1,A_2\}$, with $A_0=\{x\}$, and
+$E_i=N[A_i]\setminus P$. Here $|E_1|=2$, $|E_2|=3$.
+The singleton child leaves a non-$x$
 item of $A_1$ with at most two available rows, hence has discount $c$.
 If $A_1\subseteq A_2$, then $E_1\subseteq E_2$. Selecting $A_1$
 leaves an item of $A_2\setminus A_1$ uniquely in $E_2\setminus E_1$,
@@ -190,12 +190,83 @@ at most one. Therefore the sum is at most
  c\al^{-3}+\al^{-5}+c\al^{-6}<\rho.
 \end{equation}
 
-Every possible higher-degree pivot has now been covered. We have proved:
-\begin{proposition}\label{prop:all-pivots}
-For every state of minimum degree at least three, and every minimum
-pivot $x$, the root-phase sum satisfies $\Psi_x(I)\le\rho$,
-unless $x$ belongs to a regular four-cycle component. In that case
-$\Psi_x(I)=1$.
+\paragraph{The case $(3,5,5)$.}
+Write $P=\{A_0,A_1,A_2\}$ and $E_i=N[A_i]\setminus P$, each of
+size two. If $E_1=E_2$, Lemma~\ref{lem:equal-neighborhoods} gives
+$(3,5)$. If the intersection has size one, neither row contains the
+other. A private item of $A_i$ has support $\{A_i\}\cup E_i$.
+Selecting the other row leaves it forced in the unique external
+difference. Both nonsingleton branches therefore delete six rows.
+The singleton child has an item of degree at most two, giving
+\[
+ c\al^{-3}+2\al^{-6}=4\al^{-6}<1.
+\]
+If $E_1,E_2$ are disjoint, no nonpivot item can belong to both pivot
+rows. Every such item of $A_i$ has support exactly
+$\{A_i\}\cup E_i$, so these items coalesce. The rows are
+$\{x,y\},\{x,z\}$ with $y,z$ of degree three. We have reached the
+specific configuration that the local estimates have not settled:
+\[
+ \supp(x)=\bigl\{\{x\},\{x,y\},\{x,z\}\bigr\},
+ \qquad \deg(x)=\deg(y)=\deg(z)=3.
+\]
+Here $x,y,z$ are distinct items; the three sets are options.
+We retain this configuration for a separate analysis.
+
+The preceding estimates give the following reduction.
+\begin{proposition}[The remaining local case]\label{prop:local-reduction}
+For every state of minimum degree at least three and every minimum
+pivot $x$, at least one of the following holds:
+\begin{enumerate}
+ \item $\Psi_x(I)\le\rho$;
+ \item the minimum degree is three, and there are distinct items
+ $y,z$, both of degree three, such that
+ \[
+  \supp(x)=\bigl\{\{x\},\{x,y\},\{x,z\}\bigr\}.
+ \]
+\end{enumerate}
 \end{proposition}
-Indeed, every finite local upper bound above is below $\rho$, and
-the regular cases follow from Proposition~\ref{prop:regular}.
+Every local upper bound used above is below $\rho$; the rational
+inequalities appear in Section~\ref{sec:certificates}. The second
+alternative is what remains of the $(3,5,5)$ case when its two
+external neighborhoods are disjoint.
+
+\paragraph{An intermediate exponential bound.}
+We already obtain a better base without analyzing the remaining
+configuration. Let $\gamma>1$ be the root of
+\[
+ \gamma^{-3}+2\gamma^{-5}=1.
+\]
+Its value is $\gamma=1.2980299\ldots>\al$. Increasing the base
+decreases every normalized frontier weight. Thus low-degree
+phases still have total weight at most $c$, and all locally
+resolved root phases have total weight at most $\rho$.
+In the unresolved $(3,5,5)$ case, stop after the first choice:
+the immediate children have total normalized weight exactly one.
+
+These steps give an outer tree of height at most $n$, since
+every step removes at least one option. At each depth, the
+total weight $\gamma^{\text{remaining options}}$ is at most
+$\gamma^n$. Lemma~\ref{lem:phase-cost}, which does not use the
+path analysis, bounds the calls in a low-degree phase starting
+with $m$ options by $O(\al^m)$. A resolved root phase has the
+same bound uniformly in its degree $k$, since
+$k\al^{-k}$ is bounded. Both costs are $O(\gamma^m)$; a
+one-step $(3,5,5)$ expansion and a terminal node have constant
+cost. Summing over
+the at most $n+1$ depths, and charging failed calls to the
+phase that produced them, gives
+\[
+ T(n)=O((n+1)\gamma^n),
+ \qquad \limsup_{n\to\infty}T(n)^{1/n}\le\gamma.
+\]
+This is already an improvement over Eppstein's base $4^{1/5}$.
+The remaining analysis is needed to reach $\al$.
+
+This reduction explains why paths and cycles enter the proof.
+Whenever neighboring items have the same singleton-and-two-edges
+form, the two-item options connect them into paths or cycles.
+To finish the remaining case, we will count choices along these
+whole components. First we prove a comparison lemma that allows
+such counting even when the actual search interleaves the component's
+choices with choices elsewhere.

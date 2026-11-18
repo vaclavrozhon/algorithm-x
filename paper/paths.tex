@@ -1,7 +1,9 @@
 \section{Regular paths and their boundaries}\label{sec:paths}
-The phase discounts are most useful when several small constraints
-are created together. We now group the singleton and two-item options
-into whole paths before estimating their contribution.
+We now finish the case left open by
+Proposition~\ref{prop:local-reduction}: a degree-three pivot with
+its singleton and two two-item options. The conditioning lemma
+lets us follow this structure through whole components, count their
+coverings, and then estimate what remains at their boundaries.
 
 \begin{definition}\label{def:regular}
 An item is \emph{regular} if it has degree three, its singleton is an
@@ -10,6 +12,11 @@ the regular items, with an edge for each option joining two of them.
 This graph retains isolated vertices. Every component is a path or
 a cycle, because each vertex has at most two neighbors in this graph.
 \end{definition}
+
+This is a graph on \emph{items}, with two-item options as edges.
+It differs from the propagation graph $H_2$ in
+Definition~\ref{def:h2}, whose vertices are \emph{options} and whose
+edges are degree-two items.
 
 For a path component, its two remaining incident options lead to
 outside \emph{boundary items}; see Figure~\ref{fig:path}. An outside
@@ -111,23 +118,25 @@ functional bound.
 \begin{table}[htbp]
 \centering
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lccc}
+\begin{tabular}{lccccc}
 \toprule
-Boundaries & $\lambda_0$ & $\lambda_1$ & $\lambda_2$\\
+Boundaries & $\lambda_0$ & $\lambda_1$ & $\lambda_2$ & $S_1<$ & $S_2<$\\
 \midrule
-$4+,4+$       & $1$ & $2\al^{-3}$ & $\al^{-5}$\\
-$3,4+;\ h=0$ & $c$ & $\al^{-2}+c\al^{-3}$ & $\al^{-5}$\\
-$3,4+;\ h=1$ & $c$ & $c\al^{-2}+\al^{-4}$ & $\al^{-4}$\\
-$3,4+;\ h=2$ & $c$ & $\al^{-2}$ & $\al^{-3}$\\
-$3,3;\ h=0$  & $cE$ & $2c\al^{-2}$ & $\al^{-4}$\\
-$3,3;\ h=1$  & $b$ & $2\al^{-3}$ & $\al^{-3}$\\
-$3,3;\ h=2$  & $c$ & $0$ & $\al^{-2}$\\
+$4+,4+$       & $1$ & $2\al^{-3}$ & $\al^{-5}$ & $0.94680$ & $0.96628$\\
+$3,4+;\ h=0$ & $c$ & $\al^{-2}+c\al^{-3}$ & $\al^{-5}$ & $0.98514$ & $0.97920$\\
+$3,4+;\ h=1$ & $c$ & $c\al^{-2}+\al^{-4}$ & $\al^{-4}$ & $0.93267$ & $0.97113$\\
+$3,4+;\ h=2$ & $c$ & $\al^{-2}$ & $\al^{-3}$ & $0.76111$ & $0.89650$\\
+$3,3;\ h=0$  & $cE$ & $2c\al^{-2}$ & $\al^{-4}$ & $0.99490$ & $0.98401$\\
+$3,3;\ h=1$  & $b$ & $2\al^{-3}$ & $\al^{-3}$ & $0.87932$ & $0.93833$\\
+$3,3;\ h=2$  & $c$ & $0$ & $\al^{-2}$ & $0.46475$ & $0.75364$\\
 \bottomrule
 \end{tabular}
 \caption{Coefficients giving the functional upper bound
 \eqref{eq:path-functional} for a regular path.
-Constants are defined in~\eqref{eq:constants}; $h$ is the number
-of common outside options at the two boundaries.}
+Constants are defined in~\eqref{eq:constants}; $h$ counts common
+outside options. The last two columns bound the initial values in
+\eqref{eq:path-functional}, using the rational substitution $a_-$
+from Section~\ref{sec:phases}.}
 \label{tab:boundaries}
 \end{table}
 
@@ -223,6 +232,8 @@ boundary has degree at least four, its bound is
 \begin{equation}\label{eq:loop-high}
  \al^{-2r-1}\bigl(F_{r+1}+2\al^{-2}F_r\bigr).
 \end{equation}
+For $r=2,3$, rational substitution gives upper bounds
+$0.95713$ and $0.99467$, respectively.
 Indeed, not covering it has discount at most one, and covering it
 at one end removes at least two outside rows.
 If its degree is three, it has one outside row $B$, which is not its
@@ -234,6 +245,7 @@ it deletes $B$, at cost one. The bound is therefore
 \begin{equation}\label{eq:loop-low}
  \al^{-2r-1}\bigl(\al^{-3}F_{r+1}+2\al^{-1}F_r\bigr).
 \end{equation}
+For $r=2,3$, the upper bounds are $0.75048$ and $0.83494$.
 
 \paragraph{All path lengths.}
 Every sequence in~\eqref{eq:path-functional},
@@ -241,9 +253,25 @@ Every sequence in~\eqref{eq:path-functional},
 \[
  S_{r+2}=\al^{-2}S_{r+1}+\al^{-4}S_r.
 \]
-The initial values for $r=1,2$ in the distinct-boundary cases, and
-$r=2,3$ in the coincident-boundary cases, are all below $\rho$. Exact
-rational upper bounds are listed in Section~\ref{sec:certificates}.
+The initial values for $r=1,2$ in the distinct-boundary cases
+are bounded in Table~\ref{tab:boundaries}; those for $r=2,3$ in
+the coincident-boundary cases are bounded above. All are below $\rho$.
 Since $H<1$, all later values are also at most $\rho$. Summing the
 conditioned path patterns proves the proposition.
+\end{proof}
+
+We can now combine the local reduction with the component analysis.
+\begin{proposition}[All higher-degree pivots]\label{prop:all-pivots}
+For every state of minimum degree at least three, and every minimum
+pivot $x$, the root-phase sum satisfies $\Psi_x(I)\le\rho$,
+unless $x$ belongs to a regular four-cycle component. In that case
+$\Psi_x(I)=1$.
+\end{proposition}
+\begin{proof}
+The first alternative of Proposition~\ref{prop:local-reduction}
+already gives the bound $\rho$. In the second alternative, the
+minimum degree is three and $x$ is regular, so
+Proposition~\ref{prop:regular} applies. It gives the same bound
+outside a regular four-cycle and equality with one in that
+exceptional case.
 \end{proof}

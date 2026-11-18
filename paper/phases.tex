@@ -1,4 +1,8 @@
 \section{A discount for low-degree phases}\label{sec:phases}
+Before extending Eppstein's local estimates, we establish the
+uniform bound needed whenever a root choice leaves an item of
+degree one or two.
+
 The degree-two columns can be viewed as a graph on rows. Selecting
 either endpoint of an edge excludes the other endpoint, and this
 choice propagates through its connected component.
@@ -28,9 +32,16 @@ The inequalities needed below are
  \al^{-2}b+\al^{-4}<c,\qquad
  \al^{-2}E+\al^{-4}<c.\notag
 \end{gather}
-They follow by rational substitution from
-$1.27537<\al<1.27538$; Section~\ref{sec:certificates} records the
-finite checks. The expressions describe small search trees.
+The expressions describe small search trees. For these and the
+subsequent numerical inequalities, use the rational bracket
+\[
+ a_-=\frac{127537}{100000}<\al<
+ a_+=\frac{127538}{100000},
+\]
+which follows from $a_-^8<7<a_+^8$. Substituting $a_-$ bounds
+positive polynomials in $\al^{-1}$ from above; using both endpoints
+also gives the comparisons in~\eqref{eq:constant-order}.
+Terminating decimals below denote rational bounds.
 For the uniform bounds later in the proof, fix
 \begin{equation}\label{eq:rho}
  \rho=199/200<1.

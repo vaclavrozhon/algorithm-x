@@ -1,7 +1,9 @@
 \section{From Eppstein's bound to the sharp base}\label{sec:intuition}
-We first explain the earlier upper bound, then examine the example
-that attains the sharp exponential base. The gap between these two
-calculations will suggest what the proof needs to keep track of.
+We begin with Eppstein's upper bound and the square construction
+that fixes our target. We then sharpen the local branching analysis
+until only one configuration remains unresolved. Paths and cycles
+enter at that point, to finish the case that the local estimates
+cannot settle.
 
 \subsection{Eppstein's upper bound}\label{sec:intuition-eppstein}
 Eppstein's analysis measures each branch by how many options it
@@ -83,6 +85,24 @@ Consider the three-option instance
 Both items have degree two. Choose $x$ as the pivot. Its two options
 are nested, $A\subsetneq B$, and the branches select $A$ or $B$.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.1cm,every node/.style={font=\small}]
+ \node (root) at (0,0) {$\{A,B,C\}$};
+ \node (left) at (-1.5,-1.15) {$\{C\}$};
+ \node (right) at (1.5,-1.15) {$\varnothing$};
+ \node (end) at (-1.5,-2.3) {$\varnothing$};
+ \draw[->] (root)--node[above left] {select $A$} (left);
+ \draw[->] (root)--node[above right] {select $B$} (right);
+ \draw[->] (left)--node[right] {forced $C$} (end);
+\end{tikzpicture}
+\caption{Available options in the three-option example. The left
+branch deletes two options and then one; the right branch deletes
+all three at once. Including the forced step changes $(2,3)$ to
+$(3,3)$.}
+\label{fig:nested-forcing}
+\end{figure}
+
 Selecting $A$ removes $A,B$, leaving only $C$. Item $y$ is still
 uncovered, so the next call must select $C$. This branch deletes
 two options and then one more, without another choice.
@@ -114,10 +134,8 @@ give
  4\beta^{-5}=1,\qquad \beta=4^{1/5}=1.3195079\ldots.
 \]
 This is the upper bound $T(n)=O(4^{n/5})$ we want to sharpen.
-The progression is from deletion counts alone, to restrictions
-imposed by the minimum-column rule, to forced choices in the
-children. The next example will show why even this last estimate
-still loses information.
+The square construction below suggests a smaller base. We will
+first try to reach it by strengthening these same local estimates.
 
 \subsection{The tight example: a square}\label{sec:intuition-square}
 What should the true base be? Consider four items arranged around a
@@ -156,108 +174,268 @@ The upper bound must show that no other instance can make the
 complete tree grow at a faster exponential rate. It must include
 unsuccessful searches, not just count exact covers.
 
-\subsection{Why the local estimate is not sharp}\label{sec:intuition-cycle}
-Apply the branching-vector method to the square itself. Every item
-has degree three, so we may choose item $1$. Its three options are
-$\{1\}$, $\{1,2\}$, and $\{4,1\}$.
+\subsection{Pushing Eppstein's local analysis further}\label{sec:intuition-local}
+Our first attempt at the base $\al$ is to improve the local
+branching estimates. Three observations go a long way.
 
-Selecting $\{1\}$ removes the singleton and the two edges meeting
-item $1$: three options. Selecting $\{1,2\}$ removes the two
-singletons and the three edges meeting either endpoint: five
-options. The third branch is symmetric. Thus the deletion vector
-is $(3,5,5)$, and at the desired base its budget is
+First, we can follow a whole chain of forced choices. For example,
+if a degree-three pivot has sorted deletion counts $(3,4,6)$,
+the first two options are nested. The first branch forces an
+additional selection, giving the effective vector $(4,4,6)$.
+Its budget is
 \[
- \al^{-3}+2\al^{-5}=1.07475\ldots>1.
+ 2\al^{-4}+\al^{-6}<1.
 \]
-In fact, this vector alone demands a base of about $1.29803$.
-It is not the vector that determined Eppstein's upper bound, but
-it exposes the obstacle to sharpening that bound: even on the
-tight example, an estimate using only the sizes of the immediate
-children is too pessimistic.
+Lemma~\ref{lem:nested} gives the general version of this argument.
 
-What information did it discard? After selecting $\{1\}$, the
-remaining options are
+Second, some apparently expensive branches cannot survive at all.
+Suppose two options $A,B$ delete exactly the same options. If $A$
+does not contain an item of $B$, selecting $A$ leaves that item
+uncovered but removes every option that could cover it. More
+generally, among distinct options with the same deletion
+neighborhood, at most one child has no empty column. This is
+Lemma~\ref{lem:equal-neighborhoods}.
+
+Third, these failures and forced choices improve the case where
+every branch deletes more than the $k$ options containing the
+pivot. Lemma~\ref{lem:q0} gives the effective vector
+$(k+1,k+2,\ldots,k+2)$. In particular, Eppstein's problematic
+$(5,5,5,5)$ estimate is replaced by $(5,6,6,6)$, which fits the
+budget at $\al$.
+
+\subsection{A uniform estimate for low-degree phases}\label{sec:intuition-phase}
+Some remaining choices leave an item of degree two rather than
+a forced choice. We need a bound for the ensuing search that can
+be used without analyzing each child from scratch.
+
+After a root choice, follow each branch while its minimum degree
+is one or two. Stop that branch at success, failure, or the next
+state of minimum degree at least three. The result is a subtree,
+possibly with branches of different lengths. We call it a
+\emph{low-degree phase}; its stopping nodes form the \emph{frontier}.
+If a nonfailed frontier occurrence has deleted $d$ options since
+the phase began, give it weight $\al^{-d}$. The phase capacity
+$\ph(I)$ is the largest sum of these weights over allowed tie
+choices. Failed branches have zero frontier weight; their calls
+will be counted separately.
+
+There is useful propagation even when a phase branches. Make the
+options the vertices of a graph, and let every degree-two item
+join its two options. Each edge requires exactly one endpoint to
+be selected. Deciding one vertex therefore determines the choices
+throughout its connected component, or causes failure. A component
+of at least three options has at most two nonfailed continuations,
+each deleting at least three options. Components of just two
+options require further analysis of what their removal leaves.
+Lemma~\ref{lem:phase} completes that analysis and proves
+\[
+ \ph(I)\le c=2\al^{-3}<1
+ \quad\text{whenever the minimum degree is one or two.}
+\]
+
+We can now combine local deletion counts with this uniform estimate.
+If the root choices delete $d_i$ options and leave states $I_i$,
+the quantity to bound is
+\[
+ \sum_i\al^{-d_i}\ph(I_i).
+\]
+This extends Eppstein's branching-vector calculation: a child with
+low degree receives an additional factor of at most $c$.
+
+\subsection{The remaining case and an intermediate bound}\label{sec:intuition-cycle}
+These improvements settle all but five possible deletion vectors:
+\[
+ (3,5,5),\quad (3,5,6),\quad
+ (4,6,6,6),\quad (4,6,6,7),\quad (5,7,7,7,7).
+\]
+Section~\ref{sec:local} examines their intersections. Equal
+deletion neighborhoods, forced choices, and the discount $c$
+settle the last four. Even $(3,5,5)$ is mostly a local case.
+
+To see the remaining obstruction, write its pivot options as
+$\{x\},A,B$. Each of $A,B$ intersects exactly two options outside
+these three; call the two external pairs $E_A,E_B$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ opt/.style={circle,draw,inner sep=2.7pt}]
+ \begin{scope}[shift={(0,0)}]
+  \node[opt] (A) at (-.7,0) {$A$};
+  \node[opt] (B) at (.7,0) {$B$};
+  \node[opt] (C) at (-.7,-1.3) {$C$};
+  \node[opt] (D) at (.7,-1.3) {$D$};
+  \draw (A)--(C) (A)--(D) (B)--(C) (B)--(D);
+  \node at (0,-2) {same pair};
+ \end{scope}
+ \begin{scope}[shift={(4.2,0)}]
+  \node[opt] (A) at (-.7,0) {$A$};
+  \node[opt] (B) at (.7,0) {$B$};
+  \node[opt] (C) at (-1.2,-1.3) {$C$};
+  \node[opt] (D) at (0,-1.3) {$D$};
+  \node[opt] (E) at (1.2,-1.3) {$E$};
+  \draw (A)--(C) (A)--(D) (B)--(D) (B)--(E);
+  \node at (0,-2) {one shared option};
+ \end{scope}
+ \begin{scope}[shift={(8.7,0)}]
+  \node[opt] (A) at (-.8,0) {$A$};
+  \node[opt] (B) at (.8,0) {$B$};
+  \node[opt] (C) at (-1.3,-1.3) {$C$};
+  \node[opt] (D) at (-.45,-1.3) {$D$};
+  \node[opt] (E) at (.45,-1.3) {$E$};
+  \node[opt] (F) at (1.3,-1.3) {$F$};
+  \draw (A)--(C) (A)--(D) (B)--(E) (B)--(F);
+  \node at (0,-2) {disjoint pairs};
+ \end{scope}
+\end{tikzpicture}
+\caption{The three possibilities for the external neighbors of
+$A,B$ in the $(3,5,5)$ case. Vertices here are options; only
+intersections between $A,B$ and their external neighbors are shown.
+The first two cases are settled locally. The last leads to the
+regular configuration.}
+\label{fig:external-pairs}
+\end{figure}
+
+If the pairs are equal, at most one of the $A,B$ branches survives.
+If they share one option, forced choices increase both deletions
+from five to six. The unresolved possibility is that $E_A,E_B$
+are disjoint. The minimum-degree condition then forces the form
+\[
+ \{x\},\qquad A=\{x,y\},\qquad B=\{x,z\},
+ \qquad \deg(y)=\deg(z)=3,
+\]
+after identifying items with identical supports. This is the
+precise conclusion of Proposition~\ref{prop:local-reduction}.
+
+Even without settling this last case at $\al$, we have already
+improved the exponential base. Bound its three children using
+only their immediate deletion counts. They fit at the root
+$\gamma>1$ of
+\[
+ \gamma^{-3}+2\gamma^{-5}=1,
+ \qquad\text{equivalently}\qquad
+ \gamma^5=\gamma^2+2.
+\]
+Thus the extended local analysis already gives an exponential
+base at most $\gamma=1.2980299\ldots$, down from Eppstein's
+$1.3195079\ldots$. The intermediate bound is
+$T(n)=O((n+1)\gamma^n)$, as explained at the end of
+Section~\ref{sec:local}. To reach the sharp base
+$\al=1.2753731\ldots$, we still have to finish the remaining
+$(3,5,5)$ configuration.
+
+The square has this form. Pivoting on item $1$ deletes three
+options in the singleton branch and five in each edge branch.
+At $\al$, even giving every child the uniform low-degree
+discount is insufficient:
+\[
+ c\bigl(\al^{-3}+2\al^{-5}\bigr)>1.
+\]
+So the remaining task is not merely to notice that the children
+have low degree. We must use their particular structure.
+
+\subsection{Finishing the square by following its paths}\label{sec:intuition-forced}
+After selecting $\{1,2\}$, the remaining options are
+$\{3\},\{4\},\{3,4\}$. Pivoting on $3$ gives two choices.
+Selecting $\{3,4\}$ finishes immediately. Selecting $\{3\}$
+leaves $\{4\}$ forced. Either continuation deletes all three
+remaining options. The original branch selecting $\{4,1\}$
+behaves in the same way.
+
+After selecting $\{1\}$ instead, the remaining options are
 \[
  \{2\},\ \{3\},\ \{4\},\ \{2,3\},\ \{3,4\}.
 \]
-They form a three-item path, with a singleton at each item. Its
-endpoints have degree two. Selecting either edge at the original
-root instead leaves a two-item path, also of minimum degree two.
-None of these children has a forced choice yet, so merely appending
-forced steps does not fix the estimate. But none is an arbitrary
-smaller instance either. To use its structure, we must follow the
-search farther.
+On this three-item path, choose endpoint $2$. Selecting $\{2\}$
+leaves the two-item path just analyzed, with two continuations.
+Selecting $\{2,3\}$ leaves only $\{4\}$, which is forced.
+There are therefore three continuations, each deleting all five
+remaining options. Choosing the other endpoint is symmetric.
 
-\subsection{Follow the search until the path is gone}\label{sec:intuition-forced}
-Start with the branch selecting $\{1,2\}$. The remaining options
-are $\{3\}$, $\{4\}$, and $\{3,4\}$. If the next pivot is $3$,
-there are two choices. Selecting $\{3,4\}$ finishes the cover
-immediately. Selecting $\{3\}$ removes both options containing
-$3$, leaving $\{4\}$ as the only way to cover $4$. That last choice
-is forced. Either way, the search consumes the entire remaining
-path. This gives two continuations, both deleting all eight options
-when the initial choice is included. The branch selecting
-$\{4,1\}$ behaves the same way.
-
-Now consider the branch selecting $\{1\}$. On the residual path
-$2$--$3$--$4$, choose endpoint $2$. Selecting $\{2\}$ leaves the
-two-item path just analyzed, with two continuations. Selecting
-$\{2,3\}$ leaves only $\{4\}$, which is forced, giving one more.
-Choosing the other endpoint is symmetric. Altogether, the three
-root branches therefore have $3+2+2=7$ continuations. Each one
-deletes all eight original options, so their total budget is
+An unfinished path always has an endpoint of degree at most two,
+so the low-degree phase cannot stop before processing the entire
+path. Its capacities in these two cases are exactly $2\al^{-3}$
+and $3\al^{-5}$. Substituting these specific values gives
 \[
- 7\al^{-8}=1.
+ \underbrace{\al^{-3}}_{\text{singleton choice}}\,
+ \underbrace{3\al^{-5}}_{\text{three-item path}}
+ +2\,
+ \underbrace{\al^{-5}}_{\text{edge choice}}\,
+ \underbrace{2\al^{-3}}_{\text{two-item path}}
+ =7\al^{-8}=1.
 \]
-The overestimate has disappeared: a complete traversal of the
-square fits the sharp base exactly.
+Equivalently, the root and its following phases form one larger
+branching step with seven continuations, each deleting eight
+options. The exact path calculation recovers the budget that
+the uniform discount lost.
 
-This suggests where to stop an analysis step. After a root choice,
-continue while the minimum degree is one or two. Stop at success,
-failure, or the next state of minimum degree at least three.
-We call the intervening search a \emph{low-degree phase}, and its
-stopping nodes the \emph{frontier}. A phase can branch; it includes
-degree-two choices as well as forced degree-one choices. On our
-paths, every unfinished segment has an endpoint of degree at most
-two, so the phase cannot stop while any segment remains.
+If an independent outside instance of minimum degree at least
+three is present, it remains untouched throughout these phases.
+All seven continuations reach the same outside state, but as
+seven separate frontier occurrences. All seven count in the
+search tree.
 
-If an independent outside instance of minimum degree at least three
-is present, it stays untouched until the square has been processed.
-The seven continuations then reach seven occurrences of the same
-outside state. We count all seven: the object being bounded is the
-search tree, including repeated subproblems.
+\subsection{Why the last case leads to regular paths and cycles}
+The remaining local configuration suggests following the
+singleton-and-two-edges structure beyond one pivot. Call an item
+\emph{regular} when its three options are its singleton and two
+two-item sets. Join regular items by their two-item options.
+Each vertex has at most two neighbors, so the components are
+paths and cycles.
 
-\subsection{From a square to general instances}
-The square calculation suggests analyzing paths and cycles as
-units. We must still explain why these are the structures that
-matter, and what happens when a path meets the rest of an instance.
+This is a different graph from the propagation graph above:
+its vertices are \emph{items} and its edges are \emph{options}.
+The earlier graph had options as vertices and degree-two items
+as edges. A regular item has degree three in the exact-cover
+instance, but at most two neighbors in this new graph.
 
-The local case analysis in Section~\ref{sec:local} extends the
-branching estimates above. Almost all pivot types fit the desired
-budget after a bounded amount of additional analysis. The remaining
-types lead us to degree-three items whose options are exactly their
-singleton and two two-item sets. We call these items \emph{regular}.
-Join regular items by their two-item options. Each has at most two
-neighbors, so the resulting components are paths and cycles.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ opt/.style={rectangle,draw,inner sep=4pt},
+ item/.style={circle,draw,inner sep=3pt}]
+ \begin{scope}
+  \node[opt] (A) at (0,0) {$A$};
+  \node[opt] (B) at (1.6,0) {$B$};
+  \node[opt] (C) at (3.2,0) {$C$};
+  \draw (A)--node[above] {$x$} (B)
+        (B)--node[above] {$y$} (C);
+  \node at (1.6,-.7) {vertices: options};
+ \end{scope}
+ \begin{scope}[shift={(6.4,0)}]
+  \node[item] (y) at (0,0) {$y$};
+  \node[item] (x) at (1.6,0) {$x$};
+  \node[item] (z) at (3.2,0) {$z$};
+  \draw (y)--node[above] {$\{x,y\}$} (x)
+        (x)--node[above] {$\{x,z\}$} (z);
+  \draw[dashed] (-.55,0)--(y) (z)--(3.75,0);
+  \node at (1.6,-.7) {vertices: items};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two different graphs. Left: the propagation graph for
+$A=\{x\},B=\{x,y\},C=\{y\}$; edges are degree-two items.
+Right: a fragment of a regular path; edges are two-item options,
+and each vertex also has its singleton option.}
+\label{fig:two-graphs}
+\end{figure}
 
-On an isolated path with singletons, a cover either uses the first
-singleton, leaving one fewer item, or the first edge, leaving two
-fewer. The number of covers therefore satisfies the Fibonacci
-recurrence. Cycles can be counted similarly. These counts, together
-with the number of deleted options, show why the four-cycle fits
-the budget exactly while the other cycles leave some room.
+The square calculation now generalizes. Once the root choice
+touches a regular component, every unfinished segment has an
+endpoint of degree at most two. Every nonfailed frontier must
+therefore have covered the whole component. On a path with
+singletons, a cover uses either the first singleton or the
+first edge, leaving one or two fewer items. Its number of covers
+satisfies the Fibonacci recurrence. Cycles can be counted
+similarly; the four-cycle is exactly the equality case.
 
-A regular path can also have its two ends attached to outside
-items. Path choices may cover neither outside item, only the left
-one, only the right one, or both. These four possibilities delete
-different numbers of outside options. Overlap between the outside
-options matters too. For example, suppose each boundary item has
-two outside options and one is shared. Covering the left boundary
-deletes the shared option, leaving the right boundary with just
-its private option. That option is now forced on every nonfailed
-continuation. The proof must account for such consequences instead
-of treating each outside state as unrestricted.
-Section~\ref{sec:paths} does this for all boundary configurations.
+A regular path can have its ends attached to outside items.
+We distinguish path choices covering neither boundary item,
+only the left one, only the right one, or both. Each possibility
+removes different outside options and can trigger further
+propagation. For example, if each boundary has two outside
+options and one is shared, covering the left boundary removes
+the shared option and leaves the right boundary's private option
+forced. Section~\ref{sec:paths} accounts for all such boundary
+configurations to finish the remaining local case.
 
 \subsection{Counting path choices without changing the algorithm}
 There is a further issue at these boundaries. The minimum-column
