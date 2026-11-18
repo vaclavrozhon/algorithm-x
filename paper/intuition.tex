@@ -247,8 +247,8 @@ choice deletes all four options. The raw vector is $(4,4,4)$.
 
 But selecting $A$ leaves $z$ uncovered, with no option left to
 cover it. That child fails immediately. Selecting $B$ similarly
-leaves $y$ uncovered. Only selecting $D$ succeeds. Of the three choices, only $D$ therefore contributes to the
-continuation budget.
+leaves $y$ uncovered. Only selecting $D$ succeeds and contributes to the continuation
+budget.
 
 The general test is just as simple. The \emph{deletion neighborhood}
 of an option is the collection of options it intersects, including
@@ -414,12 +414,12 @@ and, possibly, one incident edge available. Follow the branching
 subtree until these paths are fully processed, counting all
 deletions along each continuation.
 
-Let $F_r$ count the exact covers of an isolated path on $r$ items
+Let $P_r$ count the exact covers of an isolated path on $r$ items
 (Figure~\ref{fig:intuition-path}). Its first item is covered either
 by its singleton or by the first edge. These choices leave paths
 on $r-1$ or $r-2$ items, respectively, so
 \[
- F_0=F_1=1,\qquad F_r=F_{r-1}+F_{r-2}.
+ P_0=P_1=1,\qquad P_r=P_{r-1}+P_{r-2}.
 \]
 \begin{figure}[H]
 \centering
@@ -436,9 +436,9 @@ three-item path; choosing $\{1,2\}$ leaves a two-item path.}
 \end{figure}
 On a cycle of $r$ items, fix one item. Its singleton leaves a path on $r-1$
 items; either of its two edges leaves a path on $r-2$ items.
-The cycle therefore has $F_{r-1}+2F_{r-2}=F_r+F_{r-2}$ covers
+The cycle therefore has $P_{r-1}+2P_{r-2}=P_r+P_{r-2}$ covers
 and $2r$ options. Among these paths and cycles, the largest
-required base comes from the four-item cycle: $F_4+F_2=5+2=7$
+required base comes from the four-item cycle: $P_4+P_2=5+2=7$
 covers for eight options. It gives
 \[
  \al=7^{1/8}=1.2753731\ldots.

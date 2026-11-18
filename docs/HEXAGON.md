@@ -20,9 +20,10 @@ Run `python3 scripts/package_hexagon.py` from the repository root to create
 sources; the main file is `algorithm_x.tex`. Figures use TikZ and need no
 external assets. The separately built PDF is `paper/algorithm_x.pdf`.
 
-The opening section distinguishes the mathematical results from the current
-Lean conclusions. Further formalization work is deferred until the author's
-review of the exposition is complete; the existing Lean sources are unchanged.
+The opening section states the verified scope: the constant-factor main
+theorem and limit, the exact-cover bound with equality characterization, and
+the exact unsatisfiable-family count. See `FORMALIZATION.md` for the declarations
+and current audit records. The paper remains a self-contained mathematical proof.
 
 No Hexagon submission has been made. At submission, the author still needs to
 link an ORCID and choose the distribution license. A public formalization link

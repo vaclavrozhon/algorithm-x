@@ -21,3 +21,14 @@ repository. No third-party book excerpts or PDFs are included here.
 At the author's request, the current manuscript names Václav Rozhoň as author
 and credits GPT-6 in an opening footnote, with problem selection and editorial
 guidance attributed to the author. The distribution license remains unselected.
+
+## Completed formalization, 18 November 2026
+
+The extension adds concrete constant-factor accounting, exact cover counts
+and the equality characterization, and the explicit unsatisfiable family.
+Ten new Lean modules supplement the imported development. The root import
+file, audit entry point, and verification script now include these conclusions.
+The complete audit and exact source hashes are recorded in
+`verification/2026-11-18-complete/`; the original payload hashes remain intact
+as a historical record. The paper and formalization map have been updated to
+state this completed scope.

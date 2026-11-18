@@ -1,0 +1,582 @@
+⚠ [2948/3052] Replayed AlgorithmX.Constants
+warning: AlgorithmX/Constants.lean:110:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Constants.lean:110:106: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Constants.lean:115:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Constants.lean:115:106: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2956/3052] Replayed AlgorithmX.PhaseCritical
+warning: AlgorithmX/PhaseCritical.lean:14:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: AlgorithmX/PhaseCritical.lean:24:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2960/3052] Replayed AlgorithmX.BoundaryCapacity
+warning: AlgorithmX/BoundaryCapacity.lean:87:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BoundaryCapacity.lean:87:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BoundaryCapacity.lean:143:43: unused variable `huz`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlgorithmX/BoundaryCapacity.lean:189:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BoundaryCapacity.lean:332:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BoundaryCapacity.lean:332:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BoundaryCapacity.lean:336:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BoundaryCapacity.lean:336:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2962/3052] Replayed AlgorithmX.Covers
+warning: AlgorithmX/Covers.lean:77:6: Try `simp at hi` instead of `simpa using hi`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2963/3052] Replayed AlgorithmX.PathPatterns
+warning: AlgorithmX/PathPatterns.lean:25:19: This simp argument is unused:
+  pathPatterns
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵a̵t̵h̵P̵a̵t̵t̵e̵r̵n̵s̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/PathPatterns.lean:26:21: This simp argument is unused:
+  pathPatterns
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵a̵t̵h̵P̵a̵t̵t̵e̵r̵n̵s̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/PathPatterns.lean:35:19: This simp argument is unused:
+  pathOptions
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵a̵t̵h̵O̵p̵t̵i̵o̵n̵s̵]̵ ̵at hA
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/PathPatterns.lean:117:6: Try `simp at this` instead of `simpa using this`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: AlgorithmX/PathPatterns.lean:118:10: This simp argument is unused:
+  pathPatterns
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵a̵t̵h̵P̵a̵t̵t̵e̵r̵n̵s̵,̵h̵c̵]̵[̲h̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/PathPatterns.lean:125:13: This simp argument is unused:
+  pathPatterns
+
+Hint: Omit it from the simp argument list.
+  simp [he,̵p̵a̵t̵h̵P̵a̵t̵t̵e̵r̵n̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2965/3052] Replayed AlgorithmX.BoundaryPatterns
+warning: AlgorithmX/BoundaryPatterns.lean:117:6: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: AlgorithmX/BoundaryPatterns.lean:210:6: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2968/3052] Replayed AlgorithmX.NestedStart
+warning: AlgorithmX/NestedStart.lean:63:25: unused variable `hs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2971/3052] Replayed AlgorithmX.RootPhases
+warning: AlgorithmX/RootPhases.lean:79:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/RootPhases.lean:118:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2976/3052] Replayed AlgorithmX.BoundaryMixed
+warning: AlgorithmX/BoundaryMixed.lean:10:24: unused variable `hz`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlgorithmX/BoundaryMixed.lean:76:24: unused variable `hz`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2977/3052] Replayed AlgorithmX.BoundaryNumerics
+warning: AlgorithmX/BoundaryNumerics.lean:55:40: This simp argument is unused:
+  hj0
+
+Hint: Omit it from the simp argument list.
+  simp only [boundaryTailFactor, ̲hi0, ̲hj0̵,̵h̵j̵1, ̲Nat.one_ne_zero, ̲if_true, ̲if_false, ̲mul_zero,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BoundaryNumerics.lean:60:48: This simp argument is unused:
+  Nat.one_ne_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵b̵o̵u̵n̵d̵a̵r̵y̵T̵a̵i̵l̵F̵a̵c̵t̵o̵r̵,̵h̵i̵0̵,̵h̵j̵0̵,̵h̵j̵1̵,̵N̵a̵t̵.̵o̵n̵e̵_̵n̵e̵_̵z̵e̵r̵o̵,̵i̵f̵_̵t̵r̵u̵e̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵m̵u̵l̵_̵z̵e̵r̵o̵,̵m̵u̵l̵_̵o̵n̵e̵,̵a̵d̵d̵_̵z̵e̵r̵o̵]̵[̲b̲o̲u̲n̲d̲a̲r̲y̲T̲a̲i̲l̲F̲a̲c̲t̲o̲r̲,̲ ̲h̲i̲0̲,̲ ̲h̲j̲0̲,̲ ̲h̲j̲1̲,̲ ̲i̲f̲_̲t̲r̲u̲e̲,̲ ̲i̲f̲_̲f̲a̲l̲s̲e̲,̲ ̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BoundaryNumerics.lean:69:36: This simp argument is unused:
+  hi0
+
+Hint: Omit it from the simp argument list.
+  simp only [boundaryTailFactor, ̲hi0̵,̵h̵i̵1, ̲hj0, ̲hj1, ̲Nat.one_ne_zero, ̲if_true, ̲if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BoundaryNumerics.lean:69:44: This simp argument is unused:
+  hj0
+
+Hint: Omit it from the simp argument list.
+  simp only [̵b̵o̵u̵n̵d̵a̵r̵y̵T̵a̵i̵l̵F̵a̵c̵t̵o̵r̵,̵h̵i̵0̵,̵h̵i̵1̵,̵h̵j̵0̵,̵h̵j̵1̵,̵N̵a̵t̵.̵o̵n̵e̵_̵n̵e̵_̵z̵e̵r̵o̵,̵i̵f̵_̵t̵r̵u̵e̵,̵i̵f̵_̵f̵a̵l̵s̵e̵]̵[̲b̲o̲u̲n̲d̲a̲r̲y̲T̲a̲i̲l̲F̲a̲c̲t̲o̲r̲,̲ ̲h̲i̲0̲,̲ ̲h̲i̲1̲,̲ ̲h̲j̲1̲,̲ ̲N̲a̲t̲.̲o̲n̲e̲_̲n̲e̲_̲z̲e̲r̲o̲,̲ ̲i̲f̲_̲t̲r̲u̲e̲,̲ ̲i̲f̲_̲f̲a̲l̲s̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BoundaryNumerics.lean:80:36: This simp argument is unused:
+  hi0
+
+Hint: Omit it from the simp argument list.
+  simp only [boundaryTailFactor, ̲hi0̵,̵h̵i̵1, ̲hj0, ̲hj1, ̲Nat.one_ne_zero, ̲if_true, ̲if_false, ̲mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BoundaryNumerics.lean:88:50: This simp argument is unused:
+  Nat.one_ne_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵b̵o̵u̵n̵d̵a̵r̵y̵T̵a̵i̵l̵F̵a̵c̵t̵o̵r̵,̵h̵i̵0̵,̵h̵i̵1̵,̵h̵j̵0̵,̵h̵j̵1̵,̵N̵a̵t̵.̵o̵n̵e̵_̵n̵e̵_̵z̵e̵r̵o̵,̵i̵f̵_̵t̵r̵u̵e̵,̵i̵f̵_̵f̵a̵l̵s̵e̵,̵m̵u̵l̵_̵o̵n̵e̵]̵[̲b̲o̲u̲n̲d̲a̲r̲y̲T̲a̲i̲l̲F̲a̲c̲t̲o̲r̲,̲ ̲h̲i̲0̲,̲ ̲h̲i̲1̲,̲ ̲h̲j̲0̲,̲ ̲h̲j̲1̲,̲ ̲i̲f̲_̲t̲r̲u̲e̲,̲ ̲i̲f̲_̲f̲a̲l̲s̲e̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BoundaryNumerics.lean:88:66: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  simp only [boundaryTailFactor, ̲hi0, ̲hi1, ̲hj0, ̲hj1, ̲Nat.one_ne_zero, ̲if_t̵r̵u̵e̵,̵i̵f_̵f̵alse, ̲mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2978/3052] Replayed AlgorithmX.Recurrences
+warning: AlgorithmX/Recurrences.lean:95:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:97:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:98:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:100:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:106:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:108:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:109:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:111:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:117:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:119:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:120:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:122:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:128:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:130:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:131:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:133:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:139:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:141:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:142:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:144:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:150:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:152:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:153:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:155:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:161:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:163:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:164:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:166:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:172:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:174:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:175:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:177:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:183:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:185:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:186:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:188:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:209:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:209:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:210:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:210:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:218:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:218:95: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:225:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/Recurrences.lean:225:85: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2979/3052] Replayed AlgorithmX.BoundaryTable
+warning: AlgorithmX/BoundaryTable.lean:167:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BoundaryTable.lean:212:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2980/3052] Replayed AlgorithmX.BranchingNumerics
+warning: AlgorithmX/BranchingNumerics.lean:42:89: 'norm_num [Constants.lower]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AlgorithmX/BranchingNumerics.lean:42:89: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AlgorithmX/BranchingNumerics.lean:35:81: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:39:97: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:59:58: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [nested, Nat.cast_add, N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵ ̵pow_add, pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BranchingNumerics.lean:59:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:59:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:75:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:75:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:87:58: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [nested, Nat.cast_add, N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵ ̵pow_add, pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BranchingNumerics.lean:99:57: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [qzero, Nat.cast_add, N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵ ̵pow_add, pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/BranchingNumerics.lean:99:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:99:91: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:102:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:103:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:103:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:106:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:107:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:107:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:110:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:111:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:111:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:114:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:115:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/BranchingNumerics.lean:115:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2985/3052] Replayed AlgorithmX.Components
+warning: AlgorithmX/Components.lean:40:29: unused variable `hNJ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3015/3052] Replayed AlgorithmX.RegularGraph
+warning: AlgorithmX/RegularGraph.lean:151:0: automatically included section variable(s) unused in theorem `AlgorithmX.RegularGraph.internal_neighbors_eq`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AlgorithmX/RegularGraph.lean:253:0: automatically included section variable(s) unused in theorem `AlgorithmX.RegularGraph.cycle_spanningCoe_eq`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3016/3052] Replayed AlgorithmX.CyclePatterns
+warning: AlgorithmX/CyclePatterns.lean:142:19: This simp argument is unused:
+  pathOptions
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵a̵t̵h̵O̵p̵t̵i̵o̵n̵s̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/CyclePatterns.lean:143:21: This simp argument is unused:
+  pathOptions
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵p̵a̵t̵h̵O̵p̵t̵i̵o̵n̵s̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3017/3052] Replayed AlgorithmX.CycleCapacity
+warning: AlgorithmX/CycleCapacity.lean:45:5: unused variable `hrows`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3019/3052] Replayed AlgorithmX.Decomposition
+warning: AlgorithmX/Decomposition.lean:68:78: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3026/3052] Replayed AlgorithmX.ExceptionalBounds
+warning: AlgorithmX/ExceptionalBounds.lean:90:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:118:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:118:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:123:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:143:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:143:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:183:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:282:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalBounds.lean:282:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3027/3052] Replayed AlgorithmX.ExceptionalFourFive
+warning: AlgorithmX/ExceptionalFourFive.lean:71:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:71:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:94:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:94:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:130:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:130:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:179:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:180:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:202:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:202:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:217:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/ExceptionalFourFive.lean:217:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3028/3052] Replayed AlgorithmX.RegularFrame
+warning: AlgorithmX/RegularFrame.lean:78:2: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: AlgorithmX/RegularFrame.lean:306:12: `SimpleGraph.Walk.support_eq_cons` has been deprecated: Use `SimpleGraph.Walk.cons_tail_support` instead
+
+Note: The updated constant has a different type:
+  ∀ {V : Type u} {G : SimpleGraph V} {u v : V} (p : G.Walk u v), u :: p.support.tail = p.support
+instead of
+  ∀ {V : Type u} {G : SimpleGraph V} {u v : V} (p : G.Walk u v), p.support = u :: p.support.tail
+warning: AlgorithmX/RegularFrame.lean:458:39: This simp argument is unused:
+  or_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [̵l̵a̵b̵e̵l̵s̵,̵p̵a̵t̵h̵O̵p̵t̵i̵o̵n̵s̵,̵o̵r̵_̵c̵o̵m̵m̵,̵o̵r̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵o̵r̵_̵a̵s̵s̵o̵c̵]̵[̲l̲a̲b̲e̲l̲s̲,̲ ̲p̲a̲t̲h̲O̲p̲t̲i̲o̲n̲s̲,̲ ̲o̲r̲_̲c̲o̲m̲m̲,̲ ̲o̲r̲_̲a̲s̲s̲o̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3032/3052] Replayed AlgorithmX.RegularAssembly
+warning: AlgorithmX/RegularAssembly.lean:81:10: This simp argument is unused:
+  or_comm
+
+Hint: Omit it from the simp argument list.
+  simp [̵o̵r̵_̵c̵o̵m̵m̵,̵o̵r̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵o̵r̵_̵a̵s̵s̵o̵c̵]̵[̲o̲r̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ ̲o̲r̲_̲a̲s̲s̲o̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/RegularAssembly.lean:81:31: This simp argument is unused:
+  or_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [̵o̵r̵_̵c̵o̵m̵m̵,̵o̵r̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵o̵r̵_̵a̵s̵s̵o̵c̵]̵[̲o̲r̲_̲c̲o̲m̲m̲,̲ ̲o̲r̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3033/3052] Replayed AlgorithmX.NonNestedBound
+warning: AlgorithmX/NonNestedBound.lean:63:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3041/3052] Replayed AlgorithmX.SharpCovers
+warning: AlgorithmX/SharpCovers.lean:41:82: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: AlgorithmX/SharpCovers.lean:45:26: This simp argument is unused:
+  List.map_map
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵u̵c̵c̵e̵s̵s̵e̵s̵,̵a̵f̵t̵e̵r̵P̵h̵a̵s̵e̵,̵i̵f̵_̵n̵e̵g̵ ̵h̵z̵,̵i̵f̵_̵p̵o̵s̵ ̵h̵l̵,̵L̵i̵s̵t̵.̵m̵a̵p̵_̵f̵l̵a̵t̵M̵a̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵s̵u̵m̵_̵f̵l̵a̵t̵M̵a̵p̵_̵n̵a̵t̵,̵L̵i̵s̵t̵.̵m̵a̵p̵_̵m̵a̵p̵,̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵m̵a̵p̵_̵t̵o̵L̵i̵s̵t̵]̵[̲s̲u̲c̲c̲e̲s̲s̲e̲s̲,̲ ̲a̲f̲t̲e̲r̲P̲h̲a̲s̲e̲,̲ ̲i̲f̲_̲n̲e̲g̲ ̲h̲z̲,̲ ̲i̲f̲_̲p̲o̲s̲ ̲h̲l̲,̲ ̲L̲i̲s̲t̲.̲m̲a̲p̲_̲f̲l̲a̲t̲M̲a̲p̲,̲ ̲s̲u̲m̲_̲f̲l̲a̲t̲M̲a̲p̲_̲n̲a̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲F̲i̲n̲s̲e̲t̲.̲s̲u̲m̲_̲m̲a̲p̲_̲t̲o̲L̲i̲s̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3042/3052] Replayed AlgorithmX.Gadget
+warning: AlgorithmX/Gadget.lean:92:2: Try `simp at this` instead of `simpa using this`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: AlgorithmX/Gadget.lean:126:23: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: AlgorithmX/Gadget.lean:179:10: Try `simp at this` instead of `simpa using this`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3046/3052] Replayed AlgorithmX.FourCycleComponent
+warning: AlgorithmX/FourCycleComponent.lean:26:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlgorithmX/FourCycleComponent.lean:28:56: unused variable `hI`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlgorithmX/FourCycleComponent.lean:29:5: unused variable `hK`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3049/3052] Replayed AlgorithmX.SharpAssembly
+warning: AlgorithmX/SharpAssembly.lean:160:13: This simp argument is unused:
+  Nat.cast_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [̵N̵a̵t̵.̵c̵a̵s̵t̵_̵p̵o̵w̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵]̵[̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲]̲ at hl
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlgorithmX/SharpAssembly.lean:160:26: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [Nat.cast_pow,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵] at hl
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (3052 jobs).

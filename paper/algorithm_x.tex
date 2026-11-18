@@ -88,18 +88,17 @@ Algorithm X under every minimum-column tie strategy. The local
 analysis leaves paths as well as cycles, and the conditioning
 lemma controls how those paths interact with the rest of an instance.
 
-\paragraph{Scope of the accompanying Lean proof.}
-The accompanying Lean development proves the explicit bounds
-\[
- 7^{\lfloor n/8\rfloor}\le T(n)\le(n+1)^3\al^n
-\]
-and the ordinary limit in Theorem~\ref{thm:main}, with the same
-node-counting and adaptive-tie conventions. It also proves these
-statements when an unused empty input row is permitted. The
-constant-factor upper bound in Theorem~\ref{thm:main}, the equality
-characterization in Corollary~\ref{cor:covers}, and the unsatisfiable
-family in Section~\ref{sec:accounting} are established by the mathematical
-proof below and are not yet included in the Lean formalization.
+\paragraph{Formal verification.}
+The accompanying Lean development proves Theorem~\ref{thm:main},
+including the constant-factor upper bound, for the same complete
+search trees and arbitrary adaptive tie choices. It also proves
+the exact-cover bound and its equality characterization in
+Corollary~\ref{cor:covers}, and the exact node count for the
+unsatisfiable family in Section~\ref{sec:accounting}.
+The main theorem remains valid when an unused empty input row is
+permitted. The repository's formalization map gives the corresponding
+Lean declarations and reproduction instructions. The mathematical
+proof below is self-contained.
 
 \input{intuition}
 

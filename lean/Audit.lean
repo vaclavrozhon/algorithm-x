@@ -11,3 +11,16 @@ import AlgorithmX
 #print axioms AlgorithmX.rootCapacity_regular_le
 #print axioms AlgorithmX.sharp_lower_bound
 #print axioms AlgorithmX.SearchTree.nodes_le_polynomial_allow_empty
+
+#check AlgorithmX.algorithm_x_theta
+#check AlgorithmX.matrix_algorithm_x_theta
+#check AlgorithmX.covers_bound
+#check AlgorithmX.covers_equality_iff
+#check AlgorithmX.unsatisfiable_family
+#check AlgorithmX.SearchTree.nodes_le_constant_potential
+#print axioms AlgorithmX.algorithm_x_theta
+#print axioms AlgorithmX.matrix_algorithm_x_theta
+#print axioms AlgorithmX.covers_bound
+#print axioms AlgorithmX.covers_equality_iff
+#print axioms AlgorithmX.unsatisfiable_family
+#print axioms AlgorithmX.SearchTree.nodes_le_constant_potential

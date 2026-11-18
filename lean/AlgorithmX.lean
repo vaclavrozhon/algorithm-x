@@ -68,3 +68,14 @@ import AlgorithmX.RootQuotient
 import AlgorithmX.SearchTree
 import AlgorithmX.Selections
 import AlgorithmX.SmallRows
+
+import AlgorithmX.CoverCounting
+import AlgorithmX.CoverProduct
+import AlgorithmX.EqualityCases
+import AlgorithmX.FourCycleComponent
+import AlgorithmX.Gadget
+import AlgorithmX.SharpAssembly
+import AlgorithmX.SharpCovers
+import AlgorithmX.SharpPhaseCost
+import AlgorithmX.SharpRoot
+import AlgorithmX.Unsatisfiable

@@ -1,41 +1,37 @@
 Algorithm X: the sharp worst-case exponential base
 =================================================
 
-This project formalizes the exact exponential-base question in Knuth's
-Exercise 7.2.2.1-183. The main theorem is AlgorithmX.knuth_algorithm_x in
-AlgorithmX/Final.lean. Its statement has no mathematical hypotheses.
+This project formalizes the results of the accompanying Algorithm X paper,
+including Knuth's Exercise 7.2.2.1-183.
 
-Let n be the number of available rows (sets). Let matrixT(n) be the largest
-number of calls in a complete Algorithm X search tree on a finite matrix with
-n distinct rows and distinct columns. Every pivot is an uncovered column
-with a minimum number of available rows. Ties may be resolved independently
-at every node. All calls are counted, including successful leaves, failed
-zero-degree leaves, and forced degree-one calls. An all-zero row is allowed.
+Let n be the number of distinct available options. T(n) is the maximum
+number of calls in a complete minimum-column Algorithm X search tree over
+inputs with n nonempty options and distinct columns. Choices among tied
+minimum columns may depend on the entire preceding history. The node count
+includes the root, successes, failures, and forced one-child calls.
 
-The formal conclusions are
+With alpha = 7^(1/8), the formal conclusions include:
 
-  alpha = 7^(1/8),
-  7^floor(n/8) <= matrixT(n) <= (n+1)^3 * alpha^n,
-  lim_{n -> infinity} matrixT(n)^(1/n) = alpha.
+  (1/7) * alpha^n <= T(n) <= 1,000,000 * alpha^n,
+  lim_{n -> infinity} T(n)^(1/n) = alpha.
 
-Thus the requested limsup is alpha as well. A second function T excludes
-unused empty rows; the same bounds and ordinary limit are also proved for T.
-The lower construction works for every tie policy, while the upper bound
-covers all adaptive tie choices, so the sharp base does not depend on how
-minimum-column ties are resolved.
+The same bounds hold for matrixT, which also permits an unused empty row.
+The constant-factor theorems are algorithm_x_theta and
+matrix_algorithm_x_theta in AlgorithmX/SharpAssembly.lean. The ordinary
+limits are in AlgorithmX/Final.lean.
 
-Scope of the formal result
---------------------------
-The exact exponential base is proved. The stronger assertion
-T(n) = Theta(alpha^n) from the earlier exploratory manuscript has NOT been
-formalized here. The verified upper bound retains the cubic factor. The
-abstract constant-factor accounting lemma in Accounting.lean is not claimed
-to supply the missing concrete constant-factor bound.
+The development also proves:
+* covers_bound: at most alpha^n exact covers;
+* covers_equality_iff: equality precisely for a disjoint union of four-cycles
+  after actual duplicate-column identifications;
+* unsatisfiable_family: a family with 8r+4 options, no covers, and a legal
+  complete search tree with exactly (11*7^r-3)/2 calls.
 
-The development contains no sorry/admit, no custom axioms, and no
-native_decide. The final dependency audit should list only the standard Lean
-principles propext, Classical.choice, and Quot.sound. Audit.lean prints both
-the final statements and their axioms.
+The declarations have no assumed combinatorial budget or recurrence as an
+unproved input. They concern the concrete State and SearchTree definitions.
+The development contains no sorry/admit, no custom axioms, no native_decide,
+and no unsafe code. Audit.lean checks the principal theorem dependencies;
+only propext, Classical.choice, and Quot.sound are permitted.
 
 Definitions and proof map
 -------------------------
@@ -70,6 +66,14 @@ Definitions and proof map
   row without changing the number of calls.
 * Final.lean supplies the unconditional universal root bound and applies the
   lower construction and the analytic squeeze in Limits.lean.
+* SharpPhaseCost.lean absorbs phase costs into an absolute constant.
+  SharpRoot.lean exposes the strict-or-four-cycle dichotomy; Gadget.lean and
+  FourCycleComponent.lean handle isolated components inside arbitrary states.
+  SharpAssembly.lean removes the former polynomial overhead.
+* SharpCovers.lean and CoverCounting.lean identify successful leaves with
+  exact covers. CoverProduct.lean proves the product rule for disjoint states;
+  EqualityCases.lean proves the complete equality characterization.
+* Unsatisfiable.lean builds the explicit family and its legal search trees.
 
 Reproduction
 ------------
@@ -88,6 +92,8 @@ dependencies and optional precompiled mathlib cache.
 
 Verification records
 --------------------
-The packaged verification directory records the complete build, final axiom
-audit, and a source scan. SHA256SUMS.txt identifies the exact packaged source
-files. Informational linter warnings do not affect proof checking.
+The current complete build, axiom audit, and exact source hashes are in
+../verification/2026-11-18-complete/. Run ../scripts/verify.py from the repository
+root to reproduce the audit. This folder's older verification/ and
+SHA256SUMS.txt describe the original imported payload, not the later extension.
+Informational linter warnings do not affect proof checking.

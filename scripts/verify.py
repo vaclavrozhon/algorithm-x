@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 LEAN = ROOT / "lean"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EXPECTED_THEOREMS = {
+    "AlgorithmX.algorithm_x_theta",
+    "AlgorithmX.matrix_algorithm_x_theta",
+    "AlgorithmX.covers_bound",
+    "AlgorithmX.covers_equality_iff",
+    "AlgorithmX.unsatisfiable_family",
+    "AlgorithmX.SearchTree.nodes_le_constant_potential",
+
     "AlgorithmX.knuth_algorithm_x",
     "AlgorithmX.sharp_exponential_base",
     "AlgorithmX.matrix_sharp_bounds",

@@ -4,7 +4,9 @@ Research on TAOCP Volume 4B, Exercise 7.2.2.1–183.
 
 - [Manuscript (PDF)](paper/algorithm_x.pdf) and [LaTeX source](paper/algorithm_x.tex).
 - [Lean project](lean/README.txt), pinned to Lean and Mathlib 4.30.0.
-- [Final formal statements](lean/AlgorithmX/Final.lean).
+- [Constant-factor theorem](lean/AlgorithmX/SharpAssembly.lean),
+  [equality cases](lean/AlgorithmX/EqualityCases.lean), and
+  [unsatisfiable family](lean/AlgorithmX/Unsatisfiable.lean).
 
 ## Current status
 
@@ -13,20 +15,23 @@ It names Václav Rozhoň as author and credits GPT-6 in an opening footnote.
 The paper contains a self-contained mathematical proof, with a detailed
 overview and worked examples. It has not been submitted.
 
-The supplied Lean development proves, for the complete minimum-column
-Algorithm X search tree on n distinct options,
+The Lean development proves the manuscript's main theorem for complete
+minimum-column Algorithm X trees, with every forced and failed call counted:
 
-    7^floor(n/8) ≤ T(n) ≤ (n+1)^3 · 7^(n/8),
+    (1/7) · 7^(n/8) ≤ T(n) ≤ 1,000,000 · 7^(n/8),
     lim T(n)^(1/n) = 7^(1/8).
 
-The manuscript additionally proves a constant-factor upper bound, an
-equality characterization for the exact-cover bound, and an unsatisfiable
-family attaining the same exponential base. These conclusions are **not yet
-included** in the final Lean theorem. A fresh local build and final theorem axiom audit passed on 18 November 2026
-(Lean 4.30.0, macOS arm64). The records and exact source hashes are in
-[`verification/2026-11-18-macos/`](verification/2026-11-18-macos/).
-The original records remain in `lean/verification/`. Further Lean work is
-deferred until the mathematical exposition has been reviewed.
+It also proves the sharp exact-cover bound and its full equality
+characterization after identifying duplicate columns, and the unsatisfiable
+family with exactly `(11 · 7^r − 3)/2` calls on `8r+4` options.
+The constant-factor theorem also allows an unused empty matrix row.
+
+A full build and final-theorem axiom audit passed on 18 November 2026
+(Lean 4.30.0, macOS arm64), with only `propext`, `Classical.choice`, and
+`Quot.sound`. The source scan found no proof placeholders, custom axioms,
+`native_decide`, or unsafe code. Exact source hashes and logs are in
+[`verification/2026-11-18-complete/`](verification/2026-11-18-complete/).
+Earlier verification records are retained as historical snapshots.
 
 ## Prepare the submission sources
 
