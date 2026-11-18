@@ -19,16 +19,11 @@ $n$ options a budget of $\beta^n$. Its children fit that budget if
  \qquad\text{or equivalently}\qquad
  \sum_{i=1}^k\beta^{-d_i}\le1.
 \]
-For example, a vector $(2,2)$ gives two subproblems with two fewer
-options each. Its comparison recurrence is
+For example, the vector $(2,2)$ gives two continuations, each
+deleting two options. Its branching equation is
 \[
- R(n)=1+2R(n-2).
+ 2\beta^{-2}=1,\qquad \beta=\sqrt{2}.
 \]
-The two copies of $R(n-2)$ count the child subtrees; the $1$ counts
-the current call, their common root. The resulting exponential
-base is $\sqrt{2}$. We will use the budget calculation to compare
-such recurrences, leaving the detailed accounting for all calls
-until the end.
 
 \paragraph{First ignore the minimum-column rule.}
 Using only $d_i\ge k$ gives the vector
