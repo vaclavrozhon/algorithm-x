@@ -5,9 +5,12 @@ from Lemma~\ref{lem:phase} settle almost every configuration.
 The goal of this section is to isolate the precise case they leave
 unresolved; no estimate for paths or cycles is used here.
 
-The first structure lemma is the one underlying Eppstein's analysis
-\cite{eppstein,knuth}; we include its proof to specify the forced
-choices used later.
+The structural argument below is Lemma~1 of Eppstein's
+\emph{Analyzing Algorithm X}~\cite{eppstein}. We state its
+nested-prefix form and make explicit the deletion bound obtained
+by following the forced choices through the entire prefix.
+The prefix structure comes from Eppstein's inductive proof;
+the effective vector records the propagation needed here.
 
 At a minimum-degree-$k$ pivot $x$, write
 $P=\{A_1,\ldots,A_k\}=\supp(x)$, ordered by
@@ -17,7 +20,7 @@ assigned a different entry and deletes at least that many rows.
 Since every remaining state has phase capacity at most one, a vector
 with $\sum_i\al^{-d_i}\le1$ fits the root budget.
 
-\begin{lemma}[Nested prefix]\label{lem:nested}
+\begin{lemma}[Nested prefix, after Eppstein's Lemma~1~\cite{eppstein}]\label{lem:nested}
 There is a unique $q\in\{0,\ldots,k\}$ with
 \[
  s_i=k+i-1\quad(1\le i\le q),\qquad
@@ -122,6 +125,54 @@ The second gives the decrease of the $q=0$ expression for $k\ge4$.
 The resulting finite upper bounds appear in
 Section~\ref{sec:certificates}.
 
+\subsection{The bound from these three lemmas}\label{sec:local-intermediate}
+The lemmas already give an intermediate exponential base without
+any further intersection analysis. Let $\gamma>1$ satisfy
+\[
+ \gamma^{-3}+2\gamma^{-5}=1,
+ \qquad \gamma=1.2980299\ldots>\al.
+\]
+The cases $q=0$ and $q\ge2$ fit at $\al$, so they also fit at
+$\gamma$. For $q=1$, the vector is $(k,k+2,\ldots,k+2)$ and its
+normalized sum is
+\[
+ f_k(\gamma)=\gamma^{-k-2}(\gamma^2+k-1).
+\]
+We have $f_3(\gamma)=1$, and
+\[
+ \frac{f_{k+1}(\gamma)}{f_k(\gamma)}
+ =\frac{\gamma^2+k}{\gamma(\gamma^2+k-1)}<1
+ \qquad(k\ge3).
+\]
+Indeed, the strict inequality is equivalent to
+$(\gamma-1)(\gamma^2+k-1)>1$. It follows from $\gamma>1.29$,
+since $0.29(1.29^2+2)>1$; the lower bound on $\gamma$ follows
+by substituting $1.29$ in its defining decreasing function.
+Thus every effective vector fits at $\gamma$.
+
+Increasing the base decreases every normalized frontier weight.
+Lemma~\ref{lem:phase} therefore still bounds the low-degree phase
+capacity by one. Contract the initial low-degree phase and each
+higher-degree choice together with its following low-degree phases.
+The effective vectors above show that the total frontier weight
+$\gamma^{\text{remaining options}}$ never exceeds the root weight.
+At each depth of this outer forest it is at most $\gamma^n$,
+and there are at most $n+1$ depths.
+
+Lemma~\ref{lem:phase-cost}, which does not use the path analysis,
+bounds the calls in a low-degree phase starting with $m$ options
+by $O(\al^m)$. A root with degree $k$ and its following phases
+cost $O(\al^m)$ uniformly in $k$, since each root choice deletes
+at least $k$ options and $k\al^{-k}$ is bounded. These costs are
+$O(\gamma^m)$. Summing over outer depths, including the failed
+calls in each phase, gives
+\[
+ T(n)=O((n+1)\gamma^n),\qquad
+ \limsup_{n\to\infty}T(n)^{1/n}\le\gamma.
+\]
+The remaining work sharpens this bound to $\al$.
+
+\subsection{Refining the exceptional vectors at \texorpdfstring{$\al$}{alpha}}
 It remains to consider $q=1$ and $k=3,4,5$. Here the first row is
 the singleton $A_0=\{x\}$ and every other intersection count is at
 least $k+2$. Except for the following vectors, the branching sums
@@ -230,38 +281,6 @@ Every local upper bound used above is below $\rho$; the rational
 inequalities appear in Section~\ref{sec:certificates}. The second
 alternative is what remains of the $(3,5,5)$ case when its two
 external neighborhoods are disjoint.
-
-\paragraph{An intermediate exponential bound.}
-We already obtain a better base without analyzing the remaining
-configuration. Let $\gamma>1$ be the root of
-\[
- \gamma^{-3}+2\gamma^{-5}=1.
-\]
-Its value is $\gamma=1.2980299\ldots>\al$. Increasing the base
-decreases every normalized frontier weight. Thus low-degree
-phases still have total weight at most $c$, and all locally
-resolved root phases have total weight at most $\rho$.
-In the unresolved $(3,5,5)$ case, stop after the first choice:
-the immediate children have total normalized weight exactly one.
-
-These steps give an outer tree of height at most $n$, since
-every step removes at least one option. At each depth, the
-total weight $\gamma^{\text{remaining options}}$ is at most
-$\gamma^n$. Lemma~\ref{lem:phase-cost}, which does not use the
-path analysis, bounds the calls in a low-degree phase starting
-with $m$ options by $O(\al^m)$. A resolved root phase has the
-same bound uniformly in its degree $k$, since
-$k\al^{-k}$ is bounded. Both costs are $O(\gamma^m)$; a
-one-step $(3,5,5)$ expansion and a terminal node have constant
-cost. Summing over
-the at most $n+1$ depths, and charging failed calls to the
-phase that produced them, gives
-\[
- T(n)=O((n+1)\gamma^n),
- \qquad \limsup_{n\to\infty}T(n)^{1/n}\le\gamma.
-\]
-This is already an improvement over Eppstein's base $4^{1/5}$.
-The remaining analysis is needed to reach $\al$.
 
 This reduction explains why paths and cycles enter the proof.
 Whenever neighboring items have the same singleton-and-two-edges

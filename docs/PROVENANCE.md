@@ -18,5 +18,6 @@ unchanged manuscript also succeeded with the Codex desktop LaTeX compiler.
 
 The full transfer archive and private correspondence remain outside this
 repository. No third-party book excerpts or PDFs are included here.
-The author has not yet finalized the submission's contributor information,
-AI-use disclosure, or distribution license.
+At the author's request, the current manuscript names Václav Rozhoň as author
+and credits GPT-6 in an opening footnote, with problem selection and editorial
+guidance attributed to the author. The distribution license remains unselected.

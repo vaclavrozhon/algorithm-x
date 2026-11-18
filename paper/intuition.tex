@@ -1,9 +1,8 @@
 \section{From Eppstein's bound to the sharp base}\label{sec:intuition}
-We begin with Eppstein's upper bound and the square construction
-that fixes our target. We then sharpen the local branching analysis
-until only one configuration remains unresolved. Paths and cycles
-enter at that point, to finish the case that the local estimates
-cannot settle.
+We start with Eppstein's upper bound and sharpen the local branching
+analysis until only one configuration remains unresolved. The square
+construction then explains why that last case matters, and paths
+and cycles let us finish it.
 
 \subsection{Eppstein's upper bound}\label{sec:intuition-eppstein}
 Eppstein's analysis measures each branch by how many options it
@@ -23,9 +22,14 @@ $n$ options a budget of $\beta^n$. Its children fit that budget if
 \]
 For example, a vector $(2,2)$ gives two subproblems with two fewer
 options each. Its comparison recurrence is
-$R(n)=2R(n-2)+1$, with exponential base $\sqrt{2}$.
-We will use the budget calculation to compare such recurrences,
-leaving the detailed accounting for all calls until the end.
+\[
+ R(n)=1+2R(n-2).
+\]
+The two copies of $R(n-2)$ count the child subtrees; the $1$ counts
+the current call, their common root. The resulting exponential
+base is $\sqrt{2}$. We will use the budget calculation to compare
+such recurrences, leaving the detailed accounting for all calls
+until the end.
 
 \paragraph{First ignore the minimum-column rule.}
 Using only $d_i\ge k$ gives the vector
@@ -134,74 +138,131 @@ give
  4\beta^{-5}=1,\qquad \beta=4^{1/5}=1.3195079\ldots.
 \]
 This is the upper bound $T(n)=O(4^{n/5})$ we want to sharpen.
-The square construction below suggests a smaller base. We will
-first try to reach it by strengthening these same local estimates.
-
-\subsection{The tight example: a square}\label{sec:intuition-square}
-What should the true base be? Consider four items arranged around a
-square, with one singleton option at each vertex and one two-item
-option along each edge (Figure~\ref{fig:c4}). There are eight options
-in total.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
-  \foreach \name/\x/\y in {1/0/0,2/2/0,3/2/2,4/0/2}{
-    \node[circle,draw,fill=white,inner sep=3pt] (v\name) at (\x,\y) {$\name$};
-  }
-  \draw (v1)--(v2)--(v3)--(v4)--(v1);
-  \node[align=left,anchor=west] at (3,1) {$\{1\},\{2\},\{3\},\{4\}$\\[3pt]
-    $\{1,2\},\{2,3\},\{3,4\},\{4,1\}$};
-\end{tikzpicture}
-\caption{The square has eight options and seven exact covers.
-Vertices represent singleton options; edges represent two-item options.}
-\label{fig:c4}
-\end{figure}
-
-An exact cover chooses some edges with no common endpoint---a
-\emph{matching}---and then uses singletons at all remaining
-vertices. There are just seven
-possibilities: all four singletons, one of the four edges together
-with two singletons, or one of the two pairs of opposite edges.
-With $q$ disjoint squares, these choices are independent. Hence
-$8q$ options give $7^q$ solutions, all of which appear as leaves in
-the complete search tree. This is Eppstein's lower-bound
-construction~\cite{eppstein} and explains the candidate base
-\[
- \al=7^{1/8}=1.2753731\ldots.
-\]
-The upper bound must show that no other instance can make the
-complete tree grow at a faster exponential rate. It must include
-unsuccessful searches, not just count exact covers.
+We first strengthen these local estimates and determine how much
+that alone improves the exponential base.
 
 \subsection{Pushing Eppstein's local analysis further}\label{sec:intuition-local}
-Our first attempt at the base $\al$ is to improve the local
-branching estimates. Three observations go a long way.
+We now make three refinements. The first follows forced choices
+farther; the second discards branches that must fail; the third
+combines these observations in a case that was expensive for
+Eppstein.
 
-First, we can follow a whole chain of forced choices. For example,
-if a degree-three pivot has sorted deletion counts $(3,4,6)$,
-the first two options are nested. The first branch forces an
-additional selection, giving the effective vector $(4,4,6)$.
-Its budget is
+\paragraph{Follow the forced choices to their end.}
+Consider the five options
 \[
- 2\al^{-4}+\al^{-6}<1.
+ A=\{x\},\quad B=\{x,y\},\quad C=\{x,y,z\},\quad
+ D=\{y,z\},\quad E=\{z\}.
 \]
-Lemma~\ref{lem:nested} gives the general version of this argument.
+Every item has degree three, so $x$ is an allowed pivot. Its three
+options are nested: $A\subsetneq B\subsetneq C$.
+The immediate deletion counts are $(3,4,5)$, but let us follow
+each branch one step farther.
 
-Second, some apparently expensive branches cannot survive at all.
-Suppose two options $A,B$ delete exactly the same options. If $A$
-does not contain an item of $B$, selecting $A$ leaves that item
-uncovered but removes every option that could cover it. More
-generally, among distinct options with the same deletion
-neighborhood, at most one child has no empty column. This is
+Selecting $A$ removes $A,B,C$. The uncovered item $y$ now occurs
+only in $D$, so $D$ is forced. Selecting it removes both $D$ and
+$E$: the branch has deleted all five options, not just four.
+Selecting $B$ removes $A,B,C,D$ and forces the remaining option
+$E$. Selecting $C$ removes everything immediately. Thus
+\[
+\begin{array}{c|c|c|c}
+ \text{first choice}&\text{first deletions}
+ &\text{forced choice}&\text{total deletions}\\ \hline
+ A&3&D&5\\
+ B&4&E&5\\
+ C&5&\text{none}&5
+\end{array}
+\]
+The effective vector is $(5,5,5)$. Eppstein's estimate $(4,5,5)$
+counted at least one extra deletion after selecting $A$; here the
+forced option necessarily deletes two.
+
+Lemma~\ref{lem:nested} gives the general form. When several initial
+deletion counts are as small as possible, the corresponding options
+form a nested prefix. Selecting an earlier option exposes a forced
+choice that removes the remaining external neighbors associated
+with that prefix. We count all these deletions before returning to
+the branching calculation.
+
+\paragraph{Check whether a child can survive.}
+Now consider
+\[
+ A=\{x,y\},\quad B=\{x,z\},\quad C=\{y,z\},\quad
+ D=\{x,y,z\}.
+\]
+Again every item has degree three. Pivoting on $x$ gives the
+choices $A,B,D$. Every pair of options intersects, so each
+choice deletes all four options. The raw vector is $(4,4,4)$.
+
+But selecting $A$ leaves $z$ uncovered, with no option left to
+cover it. That child fails immediately. Selecting $B$ similarly
+leaves $y$ uncovered. Only selecting $D$ succeeds. The three
+children are still calls in the search tree, but only one
+contributes a continuation.
+
+The general test is just as simple. The \emph{deletion neighborhood}
+of an option is the collection of options it intersects, including
+itself. If $A$ and $B$ have the same deletion neighborhood, then
+selecting either removes every option that could cover any item
+of the other. For the $A$ child to survive, $A$ must therefore
+contain every item of $B$. Among distinct options with the same
+neighborhood, at most one can contain all the others. This is
 Lemma~\ref{lem:equal-neighborhoods}.
 
-Third, these failures and forced choices improve the case where
-every branch deletes more than the $k$ options containing the
-pivot. Lemma~\ref{lem:q0} gives the effective vector
-$(k+1,k+2,\ldots,k+2)$. In particular, Eppstein's problematic
-$(5,5,5,5)$ estimate is replaced by $(5,6,6,6)$, which fits the
-budget at $\al$.
+\paragraph{Combine failures and forced choices.}
+Suppose a degree-$k$ pivot has no branch deleting just its $k$
+pivot options. Every branch then deletes at least $k+1$ options.
+Call one \emph{small} if it deletes exactly $k+1$: besides the
+$k$ pivot options, it intersects only one external option.
+
+Two small choices with the same external option have the same
+deletion neighborhood. By the previous observation, at most one
+of them can survive. If two small choices have different external
+options, the minimum-degree rule gives a different saving: selecting
+either leaves an item from the other choice with only its external
+option available. That option is forced, bringing the total deletion
+to at least $k+2$.
+
+For example, at degree four, write the pivot choices as
+$A_1,A_2,A_3,A_4$. Suppose $A_1$ and $A_2$ each delete five
+options, with different external neighbors $B_1,B_2$. An item
+$y\in A_2\cap B_2$ cannot occur in $A_1$, since that would make
+$B_2$ another external neighbor of $A_1$. Its degree is at least
+four, and its options lie among $A_2,A_3,A_4,B_2$, so it occurs
+in all four. Selecting $A_1$ removes the first three of these
+and leaves $B_2$ forced. The five initial deletions become at
+least six.
+
+Lemma~\ref{lem:q0} completes this argument, including the fact
+that three or more small choices must all have the same external
+neighbor. Consequently at most one surviving branch needs to be
+charged only $k+1$ deletions; all the others can be charged at
+least $k+2$. The uniform effective vector is
+\[
+ (k+1,k+2,\ldots,k+2).
+\]
+At degree four this replaces Eppstein's estimate $(5,5,5,5)$ by
+$(5,6,6,6)$. The latter needs only the base
+$1.2739063\ldots$, the root of
+\[
+ \beta^{-5}+3\beta^{-6}=1.
+\]
+This is a bound for this family of cases; we still have to find
+the worst case among all the other pivot configurations.
+
+\paragraph{How far do these three refinements get us?}
+Applying these lemmas to every pivot degree leaves $(3,5,5)$
+as the vector requiring the largest base. If we stop refining
+the local estimates here, we obtain
+\[
+ \gamma^{-3}+2\gamma^{-5}=1,\qquad
+ \gamma=1.2980299\ldots.
+\]
+Including all intervening calls gives
+$T(n)=O((n+1)\gamma^n)$; the argument is given in
+Section~\ref{sec:local-intermediate}. Thus the three refinements
+already improve Eppstein's exponential base from $1.3195079\ldots$
+to $1.2980299\ldots$. To reach $\al=1.2753731\ldots$, we need
+more information about what happens inside the remaining children.
 
 \subsection{A uniform estimate for low-degree phases}\label{sec:intuition-phase}
 Some remaining choices leave an item of degree two rather than
@@ -242,7 +303,7 @@ the quantity to bound is
 This extends Eppstein's branching-vector calculation: a child with
 low degree receives an additional factor of at most $c$.
 
-\subsection{The remaining case and an intermediate bound}\label{sec:intuition-cycle}
+\subsection{The remaining local case}\label{sec:intuition-cycle}
 These improvements settle all but five possible deletion vectors:
 \[
  (3,5,5),\quad (3,5,6),\quad
@@ -306,32 +367,56 @@ are disjoint. The minimum-degree condition then forces the form
 after identifying items with identical supports. This is the
 precise conclusion of Proposition~\ref{prop:local-reduction}.
 
-Even without settling this last case at $\al$, we have already
-improved the exponential base. Bound its three children using
-only their immediate deletion counts. They fit at the root
-$\gamma>1$ of
-\[
- \gamma^{-3}+2\gamma^{-5}=1,
- \qquad\text{equivalently}\qquad
- \gamma^5=\gamma^2+2.
-\]
-Thus the extended local analysis already gives an exponential
-base at most $\gamma=1.2980299\ldots$, down from Eppstein's
-$1.3195079\ldots$. The intermediate bound is
-$T(n)=O((n+1)\gamma^n)$, as explained at the end of
-Section~\ref{sec:local}. To reach the sharp base
-$\al=1.2753731\ldots$, we still have to finish the remaining
-$(3,5,5)$ configuration.
+We have reached the configuration that will require more than
+local deletion counts. The next example shows both why it matters
+and what information those counts miss.
 
-The square has this form. Pivoting on item $1$ deletes three
-options in the singleton branch and five in each edge branch.
-At $\al$, even giving every child the uniform low-degree
-discount is insufficient:
+\subsection{The tight example: a square}\label{sec:intuition-square}
+What should the true base be? Consider four items arranged around a
+square, with one singleton option at each vertex and one two-item
+option along each edge (Figure~\ref{fig:c4}). There are eight options
+in total.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+  \foreach \name/\x/\y in {1/0/0,2/2/0,3/2/2,4/0/2}{
+    \node[circle,draw,fill=white,inner sep=3pt] (v\name) at (\x,\y) {$\name$};
+  }
+  \draw (v1)--(v2)--(v3)--(v4)--(v1);
+  \node[align=left,anchor=west] at (3,1) {$\{1\},\{2\},\{3\},\{4\}$\\[3pt]
+    $\{1,2\},\{2,3\},\{3,4\},\{4,1\}$};
+\end{tikzpicture}
+\caption{The square has eight options and seven exact covers.
+Vertices represent singleton options; edges represent two-item options.}
+\label{fig:c4}
+\end{figure}
+
+An exact cover chooses some edges with no common endpoint---a
+\emph{matching}---and then uses singletons at all remaining
+vertices. There are just seven
+possibilities: all four singletons, one of the four edges together
+with two singletons, or one of the two pairs of opposite edges.
+With $q$ disjoint squares, these choices are independent. Hence
+$8q$ options give $7^q$ solutions, all of which appear as leaves in
+the complete search tree. This is Eppstein's lower-bound
+construction~\cite{eppstein} and explains the sharp base
+\[
+ \al=7^{1/8}=1.2753731\ldots.
+\]
+The upper bound must show that no other instance can make the
+complete tree grow at a faster exponential rate. It must include
+unsuccessful searches, not just count exact covers.
+
+Pivoting on item $1$ gives exactly the remaining $(3,5,5)$
+configuration: three deletions in the singleton branch and five
+in each edge branch. At $\al$, even giving every child the uniform
+low-degree discount is insufficient:
 \[
  c\bigl(\al^{-3}+2\al^{-5}\bigr)>1.
 \]
-So the remaining task is not merely to notice that the children
-have low degree. We must use their particular structure.
+We must therefore estimate these particular low-degree phases
+more precisely.
 
 \subsection{Finishing the square by following its paths}\label{sec:intuition-forced}
 After selecting $\{1,2\}$, the remaining options are
@@ -478,6 +563,7 @@ the intervening calls. The exceptional square has a fixed cost and
 exactly seven continuations, so its costs can be charged using the
 branching structure of the resulting tree.
 Section~\ref{sec:accounting} makes this last step precise. It is
-where the written argument obtains a constant-factor upper bound;
-the current Lean development instead proves a cubic overhead,
-which already suffices for the same exponential base.
+where the proof obtains a constant-factor upper bound.
+The accompanying Lean formalization establishes the same
+exponential base with a cubic overhead, as specified in
+Section~\ref{sec:intro}.

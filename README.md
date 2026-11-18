@@ -8,10 +8,10 @@ Research on TAOCP Volume 4B, Exercise 7.2.2.1–183.
 
 ## Current status
 
-This repository is being prepared for Hexagon. The manuscript is a
-**working draft under editorial review**, not yet a submission-ready version.
-Its opening now includes worked propagation examples and a proof overview;
-the supplementary experimental checks have been removed from the paper.
+The manuscript is prepared for author review and submission to Hexagon.
+It names Václav Rozhoň as author and credits GPT-6 in an opening footnote.
+The paper contains a self-contained mathematical proof, with a detailed
+overview and worked examples. It has not been submitted.
 
 The supplied Lean development proves, for the complete minimum-column
 Algorithm X search tree on n distinct options,
@@ -19,12 +19,21 @@ Algorithm X search tree on n distinct options,
     7^floor(n/8) ≤ T(n) ≤ (n+1)^3 · 7^(n/8),
     lim T(n)^(1/n) = 7^(1/8).
 
-The manuscript additionally claims a constant-factor upper bound. That
-stronger assertion is **not** covered by the final Lean theorem. A fresh local build and final theorem axiom audit passed on 18 November 2026
+The manuscript additionally proves a constant-factor upper bound, an
+equality characterization for the exact-cover bound, and an unsatisfiable
+family attaining the same exponential base. These conclusions are **not yet
+included** in the final Lean theorem. A fresh local build and final theorem axiom audit passed on 18 November 2026
 (Lean 4.30.0, macOS arm64). The records and exact source hashes are in
 [`verification/2026-11-18-macos/`](verification/2026-11-18-macos/).
-The original records remain in `lean/verification/`. Reconciliation of the
-manuscript with the formal proof is still pending author review.
+The original records remain in `lean/verification/`. Further Lean work is
+deferred until the mathematical exposition has been reviewed.
+
+## Prepare the submission sources
+
+Run `python3 scripts/package_hexagon.py` to create
+`dist/hexagon/algorithm-x-sources.zip`. It contains only the manuscript's
+TeX sources, with `algorithm_x.tex` at the archive root. All figures are
+native TikZ. See [submission notes](docs/HEXAGON.md).
 
 ## Reproduce the formal proof
 

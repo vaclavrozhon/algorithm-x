@@ -54,9 +54,10 @@ not all conclusions of the final formal development. In particular,
 `Accounting.lean` proves an abstract constant-factor accounting lemma; it
 does not instantiate that lemma with every concrete Algorithm X obligation.
 
-The paper and formalization must be reconciled before submission. A successful
-Lean build alone does not certify all prose in the imported manuscript or
-establish historical novelty.
+The current paper proves these results mathematically and explicitly states
+which have not yet been included in Lean. Extending the formal conclusions is
+deferred until the exposition has been reviewed. A successful Lean build alone
+does not certify every claim in the paper or establish historical novelty.
 
 The current editorial revision states this coverage explicitly after the main
 theorem. Its worked examples and exposition are ordinary mathematical text;

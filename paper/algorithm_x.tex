@@ -6,8 +6,9 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={Algorithm X: a proof draft for the sharp exponential base},
- pdfsubject={Working mathematical proof, 18 November 2026}}
+\hypersetup{pdftitle={The Sharp Exponential Base of Algorithm X},
+ pdfauthor={V\'aclav Rozho\v{n}},
+ pdfsubject={Worst-case analysis of Algorithm X}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,13 +23,14 @@
 \newcommand{\ph}{\Phi}
 \newcommand{\cnt}{\operatorname{n}}
 \newcommand{\red}[2]{#1\mathbin{|}#2}
-\title{Algorithm X: a proof draft for the sharp exponential base}
-\author{}
-\date{18 November 2026\\\small Working draft for review}
+\title{The Sharp Exponential Base of Algorithm X}
+\author{V\'aclav Rozho\v{n}\thanks{This work was produced by GPT-6,
+with problem selection and editorial guidance by the author.}}
+\date{18 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a candidate proof that the complete search tree of Algorithm X,
+We prove that the complete search tree of Algorithm X,
 with the rule of choosing a column containing the fewest available rows,
 has $\Theta(7^{n/8})$ nodes in the worst case on $n$ distinct nonempty sets.
 The bound covers arbitrary decisions
@@ -66,8 +68,8 @@ the entire search tree, including unsuccessful branches.
 Let $T(n)$ be the largest number of nodes in a complete tree on an input
 with $n$ distinct nonempty options and no repeated columns. We include
 the root, successful leaves, unsuccessful leaves, and forced one-child
-nodes. We even maximize over \emph{adaptive} tie decisions, which may
-use the entire preceding history. An upper bound in this model applies
+nodes. We maximize over \emph{adaptive} tie decisions, which may use
+the entire preceding history. An upper bound in this model applies
 to every fixed deterministic secondary tie rule.
 
 \begin{theorem}\label{thm:main}
@@ -79,8 +81,15 @@ Put $\al=7^{1/8}$. Then
 \]
 \end{theorem}
 
+Eppstein also used cycle structure to analyze a modified
+algorithm, Algorithm Y, with additional reduction rules and a
+special tie rule~\cite{eppstein}. Here we analyze the original
+Algorithm X under every minimum-column tie strategy. The local
+analysis leaves paths as well as cycles, and the conditioning
+lemma controls how those paths interact with the rest of an instance.
+
 \paragraph{Scope of the accompanying Lean proof.}
-The current Lean development proves the explicit bounds
+The accompanying Lean development proves the explicit bounds
 \[
  7^{\lfloor n/8\rfloor}\le T(n)\le(n+1)^3\al^n
 \]
@@ -89,9 +98,8 @@ node-counting and adaptive-tie conventions. It also proves these
 statements when an unused empty input row is permitted. The
 constant-factor upper bound in Theorem~\ref{thm:main}, the equality
 characterization in Corollary~\ref{cor:covers}, and the unsatisfiable
-family in Section~\ref{sec:accounting} are not conclusions of the
-current Lean development. They are separate claims of the mathematical
-argument presented here.
+family in Section~\ref{sec:accounting} are established by the mathematical
+proof below and are not yet included in the Lean formalization.
 
 \input{intuition}
 
@@ -122,19 +130,39 @@ reductions commute. Remaining rows lose no items, because they were
 disjoint from the selected rows, and consequently remain distinct and
 nonempty. We omit the subscript $I$ when it is clear.
 
-If two remaining items have the same support, identify them for the
-analysis. This neither changes branching outcomes nor identifies
-distinct rows: a difference at one of the identified items is also a
-difference at every other one. Original tie histories can be retained
-by an adaptive strategy on the quotient. We therefore work with no
-repeated columns at every state.
-
 Algorithm X first succeeds if $U=\varnothing$. Otherwise it chooses
 an item $x$ of minimum degree and has one child $\red I{\{A\}}$ for
 each $A\in\supp_I(x)$. Degree zero is an unsuccessful leaf. Degree one
 is a forced choice. Every selected row removes at least one row, so
 tree height is at most the initial number of rows. Empty input rows,
 if permitted, are never selected and may be ignored for this node bound.
+
+\begin{lemma}[Identifying equal columns]\label{lem:column-quotient}
+Identifying items with the same support preserves the exact covers
+and the attainable complete search trees, up to item labels. The
+number of options deleted at every step is unchanged. Distinct
+nonempty options remain distinct and nonempty.
+\end{lemma}
+\begin{proof}
+Every option contains either all or none of each class of identified
+items. Its image therefore remains nonempty, and a difference between
+two options remains a difference at the corresponding class. This
+also gives a bijection between exact covers before and after
+identification.
+
+Each class has the same support and degree as its original items.
+Thus the permitted minimum-degree choices correspond; choosing
+different representatives of one class gives the same children.
+Disjointness of options is preserved, so reduction commutes with
+identification and removes exactly the same options. Apply this
+argument recursively at each state. An adaptive tie strategy can
+retain the preceding choices of original representatives in its
+history; conversely, a strategy on the quotient can be lifted by
+choosing a representative of each class. Hence the attainable tree
+shapes and their node counts agree.
+\end{proof}
+We may therefore identify equal columns after every reduction and
+work throughout with states having distinct columns.
 
 \begin{definition}[Low-degree phase]\label{def:phase}
 Starting at $I$, run Algorithm X only while its minimum degree is one
