@@ -1,0 +1,33 @@
+{
+  "engine": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+  "zip_sha256": "cb84c6fed3f22724bd2626c2c2d9a33062c3c77c5839b81dce5c9552500f2b2d",
+  "sources": {
+    "accounting.tex": "5decaaaed60e8349ac2fc15b814dc8bfd13312d9f59dcee6e02b23b8894d12a4",
+    "algorithm_x.tex": "12bc9506f3cb78e5ad7ab3f2ad7a53a6f14da221a99ddbbb48a0f21dd230e0c4",
+    "certificates.tex": "6c7e048f98d3288fb99d42bb025618278c360ffc429f722016d307fed4e275dc",
+    "conditioning.tex": "848d37fd4dc4101b1bffd5ec710d6960682c3cae0e7a35d3c9e2ef81036b2b60",
+    "intuition.tex": "8a960751db7e724eebee6fb695a72ea3911cbf474fe7cf5b35fd1357ddc54e44",
+    "local.tex": "ddb30f799238825d9e683cdd8fd4060e10c17e23587cfbcd5005f49ccfc7a819",
+    "paths.tex": "1b76924378640ceb81fc5f13a92bd2bd926c4b8528590370a1dd5fbc774ddf03",
+    "phases.tex": "48600423c4a2b2381678ea75885bdb8d13d58662aab4fa6c3ecc959022243cd8"
+  },
+  "passes": [
+    0,
+    0,
+    0
+  ],
+  "status": "passed",
+  "pdf_sha256": "78dadf923ae4376c4fc6bf997fa43b79a0109e2607942a80207f933d480aca95",
+  "pages": 22,
+  "visual_review": "All 22 rendered pages checked; page 2 with the new formalization URL also inspected at full size. No clipping, overlap, or missing glyphs observed.",
+  "log_warnings": [
+    "Package epstopdf Warning: Shell escape feature is not enabled."
+  ],
+  "source_distribution": "https://github.com/rstudio/tinytex-releases/releases/download/v2026.12.04/TinyTeX-1-darwin-v2026.12.04.tar.xz",
+  "source_distribution_sha256": "e2e921e6f5af4a49ff326c7082f82657228dda3fe6294187ee0177b88824b268",
+  "command": "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error algorithm_x.tex",
+  "artifact_paths": {
+    "pdf": "paper/algorithm_x.pdf",
+    "source_zip": "dist/hexagon/algorithm-x-sources.zip"
+  }
+}

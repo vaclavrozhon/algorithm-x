@@ -93,7 +93,7 @@ dependencies and optional precompiled mathlib cache.
 Verification records
 --------------------
 The current complete build, axiom audit, and exact source hashes are in
-../verification/2026-11-18-complete/. Run ../scripts/verify.py from the repository
+../verification/2026-12-12-recheck/. Run ../scripts/verify.py from the repository
 root to reproduce the audit. This folder's older verification/ and
 SHA256SUMS.txt describe the original imported payload, not the later extension.
 Informational linter warnings do not affect proof checking.

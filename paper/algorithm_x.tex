@@ -33,8 +33,8 @@ with human problem selection and editorial guidance.}}
 We prove that the complete search tree of Algorithm X,
 with the rule of choosing a column containing the fewest available rows,
 has $\Theta(7^{n/8})$ nodes in the worst case on $n$ distinct nonempty sets.
-The bound covers arbitrary decisions
-between tied minimum columns and counts unsuccessful branches as well
+The bound holds for any choice
+among tied minimum columns and counts unsuccessful branches as well
 as solutions. This improves Eppstein's previous upper bound of
 $O(4^{n/5})$. The proof has been verified in Lean.
 \end{abstract}
@@ -59,7 +59,7 @@ worst-case number of nodes are
 The lower construction, explained in Section~\ref{sec:intuition-square},
 produces many solutions, each of which the algorithm must visit.
 The upper bound must also account for work that
-produces no solution. Closing this gap therefore requires controlling
+produces no solution. To close this gap, we therefore need to bound
 the entire search tree, including unsuccessful branches.
 
 Let $T(n)$ be the largest number of nodes in a complete tree on an input
@@ -82,8 +82,9 @@ Eppstein also used cycle structure to analyze a modified
 algorithm, Algorithm Y, with additional reduction rules and a
 special tie rule~\cite{eppstein}. Here we analyze the original
 Algorithm X under every minimum-column tie strategy. The local
-analysis leaves paths as well as cycles, and the conditioning
-lemma controls how those paths interact with the rest of an instance.
+analysis leaves us with paths as well as cycles. A conditioning
+lemma lets us analyze these paths even when they interact with the
+rest of the instance.
 
 \paragraph{Formal verification.}
 The accompanying Lean development proves Theorem~\ref{thm:main},
@@ -93,9 +94,11 @@ the exact-cover bound and its equality characterization in
 Corollary~\ref{cor:covers}, and the exact node count for the
 unsatisfiable family in Section~\ref{sec:accounting}.
 The main theorem remains valid when an unused empty input row is
-permitted. The repository's formalization map gives the corresponding
-Lean declarations and reproduction instructions. The mathematical
-proof below is self-contained.
+permitted. The Lean sources are available at
+\url{https://github.com/vaclavrozhon/algorithm-x/tree/1d1238f/lean}.
+The repository's formalization map gives the corresponding Lean
+declarations and reproduction instructions. The mathematical proof
+below is self-contained.
 
 \input{intuition}
 

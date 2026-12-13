@@ -11,7 +11,7 @@ Research on TAOCP Volume 4B, Exercise 7.2.2.1–183.
 ## Current status
 
 The manuscript is prepared for author review and submission to Hexagon.
-It names Václav Rozhoň as author and credits GPT-6 in an opening footnote.
+It leaves the author field blank and credits GPT-6 in an opening footnote.
 The paper contains a self-contained mathematical proof, with a detailed
 overview and worked examples. It has not been submitted.
 
@@ -26,11 +26,11 @@ characterization after identifying duplicate columns, and the unsatisfiable
 family with exactly `(11 · 7^r − 3)/2` calls on `8r+4` options.
 The constant-factor theorem also allows an unused empty matrix row.
 
-A full build and final-theorem axiom audit passed on 18 November 2026
+A full build and final-theorem axiom audit passed again on 12 December 2026
 (Lean 4.30.0, macOS arm64), with only `propext`, `Classical.choice`, and
 `Quot.sound`. The source scan found no proof placeholders, custom axioms,
 `native_decide`, or unsafe code. Exact source hashes and logs are in
-[`verification/2026-11-18-complete/`](verification/2026-11-18-complete/).
+[`verification/2026-12-12-recheck/`](verification/2026-12-12-recheck/).
 Earlier verification records are retained as historical snapshots.
 
 ## Prepare the submission sources

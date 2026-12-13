@@ -1,0 +1,60 @@
+HEXAGON SUBMISSION FIELDS
+
+TITLE
+The Sharp Exponential Base of Algorithm X
+
+ABSTRACT
+We prove that the complete search tree of Algorithm X, with the rule of choosing a column containing the fewest available rows, has $\Theta(7^{n/8})$ nodes in the worst case on $n$ distinct nonempty sets. The bound holds for any choice among tied minimum columns and counts unsuccessful branches as well as solutions. This improves Eppstein's previous upper bound of $O(4^{n/5})$. The proof has been verified in Lean.
+
+PRIMARY SUBJECT
+cs.DS - Data Structures and Algorithms
+
+SECONDARY SUBJECT, IF OFFERED
+math.CO - Combinatorics
+
+KEYWORDS
+Algorithm X; exact cover; exponential-time algorithms; worst-case analysis; Lean; formal verification
+
+HUMAN CONTRIBUTOR
+Václav Rozhoň
+ORCID: https://orcid.org/0000-0002-9646-8446
+The manuscript's author field is intentionally blank.
+
+LICENSE
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+TEXT ORIGIN
+Primarily AI-generated text
+
+HUMAN UNDERSTANDING
+Some parts of this contribution, but not all, have been checked and understood by a human.
+
+PROVENANCE STATEMENT
+The contributor selected the problem and directed the project. OpenAI Codex (GPT-6) prepared the mathematical arguments, manuscript, and Lean formalization, with human editorial guidance. The principal mathematical claims have been verified in Lean, including the constant-factor worst-case bound, the exact-cover bound and its equality cases, and the explicit unsatisfiable family. A complete build and an audit of the 13 principal theorem dependencies passed on 12 December 2026, using only Lean's standard foundational axioms.
+
+TOOLS USED
+OpenAI - Codex - GPT-6
+Lean - Lean - 4.30.0
+Lean mathematical library: Mathlib v4.30.0, pinned by the dependency manifest.
+
+COMMENTS
+22 pages. Resolves the worst-case exponential-base question for complete minimum-column Algorithm X search trees in TAOCP Volume 4B, Exercise 7.2.2.1-183. The bound allows arbitrary adaptive tie choices and counts every recursive call. The Lean formalization is linked separately.
+
+FORMALIZATION URL
+https://github.com/vaclavrozhon/algorithm-x/tree/1d1238f/lean
+
+REPRODUCTION AND FORMALIZATION MAP
+https://github.com/vaclavrozhon/algorithm-x/blob/main/docs/FORMALIZATION.md
+
+SOURCE UPLOAD
+algorithm-x-sources.zip
+Main file: algorithm_x.tex
+Compiler: pdfLaTeX
+
+REVIEW PDF
+algorithm_x.pdf
+
+STATUS
+Prepared for the contributor's final review. Not submitted to Hexagon.
+Submission is explicitly on hold until the contributor instructs otherwise.

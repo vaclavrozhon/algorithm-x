@@ -37,8 +37,7 @@ Thus $\widehat\Phi(J)$ is the largest sum of absolute weights
 $\al^{\cnt(K)}$ over nonfailed frontier states $K$ of a phase
 starting at $J$. For the fixed original tree $\mathcal T$, write
 $w_{\mathcal T}(C)$ for the analogous sum restricted to frontiers
-whose selected-row set contains $C$. The desired inequality is
-exactly
+whose selected-row set contains $C$. We want to prove
 \begin{equation}\label{eq:conditioning-absolute}
  w_{\mathcal T}(C)\le\widehat\Phi(G),\qquad G=I|C.
 \end{equation}
@@ -46,7 +45,7 @@ We prove this by strong induction on $\cnt(I)+\cnt(G)$. The same
 notation for a subtree uses its own root as the starting state;
 absolute frontier weights do not change.
 
-If the original tree is an immediate stop, the claim is immediate:
+If the original tree stops at its root, the claim follows directly:
 its restricted sum is zero, except when the root is nonfailed and
 $C=\varnothing$, in which case both sides are $\al^{\cnt(I)}$.
 We may therefore assume that its root chooses an item $x$ of degree

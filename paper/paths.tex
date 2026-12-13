@@ -100,9 +100,9 @@ $p=\deg(u)-1$, $q=\deg(z)-1$, and let $h$ be the number of common
 outside rows. Covering only $u$ deletes its $p$ outside rows and
 leaves $z$ with $q-h$ rows. Covering both deletes $p+q-h$ outside
 rows. A remaining degree zero fails; degree one forces an extra row;
-degree two gives the discount $c$. Notice that overlap is not free:
-fewer deletions in the both-boundary case can force or kill the
-one-boundary cases.
+degree two gives the discount $c$. If the outside rows overlap, we
+delete fewer rows when covering both boundaries, but a choice covering
+only one boundary may force another choice or fail.
 
 Table~\ref{tab:boundaries} gives coefficients such that the total
 contribution is at most
